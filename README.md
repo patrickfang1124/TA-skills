@@ -173,8 +173,7 @@ reports which providers work and which access step is blocked.
 > [!CAUTION]
 > `install-multi-model` changes how Codex on your machine reaches every model,
 > including GPT models. It runs third-party code with your Zendesk AI Gateway
-> credential. It has not run on a real Zendesk machine yet. Get your team's
-> agreement before you run it, and do not share it as a default setup step.
+> credential. 
 
 The skill:
 
