@@ -1,0 +1,4 @@
+interface:
+  display_name: "Council Review"
+  short_description: "Set up and run reviews across three AI providers"
+  default_prompt: "Use $council to review the work I specify with three independent providers, or to set up council if it is not ready."

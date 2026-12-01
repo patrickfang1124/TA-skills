@@ -1,0 +1,4 @@
+interface:
+  display_name: "Billable Hours"
+  short_description: "Work out the week's hours, review the grid, then fill Certinia"
+  default_prompt: "Do my hours for last week."

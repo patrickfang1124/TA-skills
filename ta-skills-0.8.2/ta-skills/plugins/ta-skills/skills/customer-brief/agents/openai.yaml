@@ -1,0 +1,4 @@
+interface:
+  display_name: "Customer Brief"
+  short_description: "Catch up on every customer account and what is waiting on you"
+  default_prompt: "Brief me on my accounts."

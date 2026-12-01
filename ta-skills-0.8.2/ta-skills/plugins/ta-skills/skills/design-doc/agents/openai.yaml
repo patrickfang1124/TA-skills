@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Document"
+  short_description: "Build the branded HTML design document and check it is safe to send"
+  default_prompt: "Create the design document for this proof of concept."

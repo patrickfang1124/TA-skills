@@ -1,0 +1,4 @@
+interface:
+  display_name: "Customer Zendesk Access"
+  short_description: "Open a customer's Zendesk through Monitor, sandbox first"
+  default_prompt: "Open the customer's sandbox."

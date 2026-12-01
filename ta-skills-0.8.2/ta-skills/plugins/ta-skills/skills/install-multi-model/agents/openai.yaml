@@ -1,0 +1,6 @@
+interface:
+  display_name: "Install multi-model"
+  short_description: "Add Claude Opus to Codex through the Zendesk AI Gateway"
+  default_prompt: "Use $ta-skills:install-multi-model to set up the Zendesk AI Gateway models on this machine."
+policy:
+  allow_implicit_invocation: false

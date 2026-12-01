@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Agent Log Diagnosis"
+  short_description: "Trace one AI agent conversation through the Datadog logs"
+  default_prompt: "This conversation took a long time to reply. Why?"
