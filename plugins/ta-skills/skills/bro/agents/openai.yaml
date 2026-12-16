@@ -1,0 +1,6 @@
+interface:
+  display_name: "Bro (plain language)"
+  short_description: "Say the last answer again in plain words"
+  default_prompt: "Bro, say that plainly."
+policy:
+  allow_implicit_invocation: false

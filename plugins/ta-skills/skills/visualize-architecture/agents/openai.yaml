@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architecture Diagram"
+  short_description: "Draw editable sequence, swimlane and flowchart diagrams"
+  default_prompt: "Visualize the architecture of this solution."
