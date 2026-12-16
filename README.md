@@ -1,6 +1,6 @@
 # TA Skills
 
-13 Codex skills for Zendesk Technical Architects. **Install once.** Codex
+14 Codex skills for Zendesk Technical Architects. **Install once.** Codex
 checks GitHub on startup and updates the installed plugin when `main` changes.
 This is the pilot channel. [See the current version](plugins/ta-skills/.codex-plugin/plugin.json).
 
@@ -67,12 +67,30 @@ plain words. Codex picks the matching skill for most requests.
 | `zendesk-monitor-assume` | Open a customer's Zendesk through Monitor | A browser session. It changes nothing unless you ask. | "Open the customer's sandbox." |
 | `council` | Get independent reviews from three model providers | A review in the chat | "Set up council for this workspace." |
 | `bro` | Restate the last answer in plain words | A shorter answer in the chat | Type `$ta-skills:bro` or select it in the skill picker. |
-| `report-problem` | Report a fault or suggest an improvement | A sanitized report. It sends only after you approve. | "Report a problem with this skill." |
+| `feedback` | [Request a change or new skill](#request-a-change) | A public GitHub issue only after you approve the draft. | "Suggest an improvement to TA Skills." |
+| `report-problem` | Report a bug | A sanitized report. It sends only after you approve. | "Report a problem with this skill." |
 | `share-usage` | Count recorded chats per skill | Local summary. Sharing requires a separate request and approval. | "Show my usage over the last 30 days." |
 | `install-multi-model` | Set up or verify Astra 6.3 and Opus 5.5 | Approved local provider and picker settings, plus an adapter if needed | [Run the setup skill](#install-multi-model) |
 
 `bro` and `install-multi-model` are set to run only when you select them by
 name.
+
+## Request a change
+
+Tell Codex what you'd like to do differently. One sentence is enough:
+
+```text
+$ta-skills:feedback Request a weekly view of upcoming deadlines in customer briefs so I can plan my week.
+```
+
+Review the draft before approving a **public** GitHub issue. Keep customer
+details and internal information out. If you don't use the GitHub CLI,
+paste the draft into the [request form](https://github.com/patrickfang1124/TA-skills/issues/new?template=skill-request.md).
+For a bug, use `$ta-skills:report-problem` instead.
+
+[Open requests](https://github.com/patrickfang1124/TA-skills/issues?q=is%3Aissue%20is%3Aopen%20in%3Atitle%20%22%5BRequest%5D%22)
+· [All issues and replies](https://github.com/patrickfang1124/TA-skills/issues)
+· [Plugin changes](https://github.com/patrickfang1124/TA-skills/commits/main/)
 
 ## Use the multi-model setup carefully
 

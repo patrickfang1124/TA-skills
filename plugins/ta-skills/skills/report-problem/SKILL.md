@@ -1,9 +1,9 @@
 ---
 name: report-problem
 description: >-
-  Prepare a sanitized bug report or improvement request for TA Skills
-  maintainers. Use for explicit feedback or issue filing about this plugin,
-  not general troubleshooting or requests to edit a skill.
+  Draft or file a sanitized bug report for TA Skills, including installation
+  failures. For new skills and improvement requests use the feedback skill.
+  Not for general troubleshooting or editing a skill.
 ---
 
 # Report a problem
@@ -27,8 +27,7 @@ what is already above. You need:
 - **Repeatable:** every time, sometimes, or once.
 
 Ask once for missing details that would change the report. Mark anything
-else unknown. For a suggestion, state the change and its benefit. Mark
-irrelevant reproduction or error fields "Not applicable".
+else unknown. For an improvement request, use the feedback skill instead.
 
 ## 2. Collect the setup
 

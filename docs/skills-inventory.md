@@ -51,8 +51,8 @@ copies identical.
 
 `~/.ta-skills/` holds only each TA's preferences and high-level notes about
 their use of the skills (which skill ran, when, and the name of what it
-created). Customer details never go there; a TA who wants to share details with
-the maintainers uses the report-problem skill. Discovery records,
+created). Customer details never go there or into public issues. Use feedback
+for improvements and report-problem for bugs. Discovery records,
 questionnaires, internal notes, the hours ledger, the run log and the
 active-accounts list go in the chat's working folder. Before writing into a Git
 repository, a skill warns the TA and waits. The active-accounts list is rebuilt

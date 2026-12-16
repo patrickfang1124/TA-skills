@@ -1,0 +1,4 @@
+interface:
+  display_name: "TA Skills Feedback"
+  short_description: "Suggest an improvement or request a new TA skill"
+  default_prompt: "Use $ta-skills:feedback to draft an update request for TA Skills and show it to me before posting."

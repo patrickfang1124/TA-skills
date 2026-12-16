@@ -1,6 +1,6 @@
 ---
 name: Problem with a skill
-about: Something a TA skill did wrong, or an improvement to suggest. The "report a problem" skill fills this in for you.
+about: Report something that did not work as expected. For a new feature, choose the request template.
 title: "[skill-name] "
 ---
 
