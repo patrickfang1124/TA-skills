@@ -1,0 +1,4 @@
+interface:
+  display_name: "Technical Discovery"
+  short_description: "Question the solution one step at a time and write the discovery record"
+  default_prompt: "Prep me for my discovery call on this solution."

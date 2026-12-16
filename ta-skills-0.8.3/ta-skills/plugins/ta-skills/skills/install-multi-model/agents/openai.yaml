@@ -1,0 +1,6 @@
+interface:
+  display_name: "Install multi-model"
+  short_description: "Set up Astra 6.3 and Opus 5.5 through Zendesk AI Gateway"
+  default_prompt: "Use $ta-skills:install-multi-model to set up Astra 6.3 and Opus 5.5 together in my Codex picker and verify both."
+policy:
+  allow_implicit_invocation: false

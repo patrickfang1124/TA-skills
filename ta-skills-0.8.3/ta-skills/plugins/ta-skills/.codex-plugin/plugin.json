@@ -1,0 +1,27 @@
+{
+  "name": "ta-skills",
+  "version": "0.8.3",
+  "description": "Shared skills for Zendesk Technical Architects: technical discovery, architecture diagrams, the HTML design document, stakeholder updates, customer briefs, billable hours, AI agent log diagnosis, customer Zendesk access, council review, and plain restatement.",
+  "author": {
+    "name": "Zendesk Technical Architects"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "TA Skills",
+    "shortDescription": "Discovery, diagrams, design documents, updates, briefs, hours, log diagnosis and reviews for Technical Architects.",
+    "longDescription": "A shared set of skills for Zendesk Technical Architects. Technical discovery questions the architect before, during or after a customer call and writes a discovery record with a requirement register. Visualize architecture draws editable sequence diagrams, swimlanes and flowcharts. Design document turns the evidence into a branded HTML technical design document and checks it is safe to send. Stakeholders keeps the list of people around an engagement and writes the update for each audience. Customer brief catches the architect up on every account. Billable hours works out the week's hours and shows a grid for approval; filling Certinia stays switched off until it has been verified. AIAA log troubleshooter traces one AI agent conversation through the Datadog logs. Customer Zendesk access opens customer instances through Monitor. Council has three model providers review the same work independently. Bro restates the last answer in plain words. Report problem files a fault with the details of your setup, and share usage sends a count of the skills you used, each only after you approve it. Install multi-model runs only when selected. It sets up and tests GPT-6.3 Astra and Claude Opus 5.5 through Zendesk AI Gateway together or individually.",
+    "developerName": "Zendesk Technical Architects",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Prep me for my discovery call on this solution.",
+      "Create the design document for this proof of concept.",
+      "Brief me on my accounts.",
+      "Do my hours for last week.",
+      "Set up council for this workspace."
+    ]
+  }
+}

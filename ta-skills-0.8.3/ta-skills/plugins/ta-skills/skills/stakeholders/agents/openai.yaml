@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stakeholder Updates"
+  short_description: "List the people around an engagement and write each audience's update"
+  default_prompt: "Write this week's update for the customer and the account team."

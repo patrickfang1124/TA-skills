@@ -5,10 +5,12 @@ TA Skills is a Codex plugin for Zendesk Technical Architects (TAs). It packages
 stakeholder updates, account catch-ups, billable hours, AI agent log diagnosis,
 customer Zendesk access, and reviews from several model providers.
 
-This repository holds version `0.8.2`, built on December 1, 2026. Treat it as a
-pilot. The package passes its 96 local tests, but several checks still need a
-real Zendesk machine. See [What is still unproven](#what-is-still-unproven)
-before you rely on a skill for customer work.
+**0.8.3 pilot, December 16, 2026.** Set up GPT-6.3 Astra and Claude Opus 5.5
+together in Codex through Zendesk AI Gateway. The same skill can check an
+existing setup or add just one model. [Install the pilot](#install-the-plugin)
+or [upgrade from 0.8.2](#upgrade-from-082), then
+[run the setup skill](#install-multi-model). The previous version is still
+available in [0.8.2](ta-skills-0.8.2/).
 
 > [!WARNING]
 > This repository is public. Do not put customer names, ticket details,
@@ -55,26 +57,24 @@ You need:
 - your own access to the systems each skill uses, such as Gmail, Slack, Calendar,
   zdtechservices, Certinia, Datadog, Monitor, or the Zendesk AI Gateway
 
-Install from `ta-skills.bundle`. The uploaded plain folder is missing hidden
-setup files, including `.agents/plugins/marketplace.json` and
-`plugins/ta-skills/.codex-plugin/plugin.json`. Use the folder at
-`ta-skills-0.8.2/ta-skills/` only to read the files on GitHub.
-
-Run these commands in Terminal:
+For a first install, clone this repository in Terminal and enter the pilot
+folder. It includes the hidden marketplace and plugin manifests.
 
 ```bash
 mkdir -p ~/ta-skills-plugin
 cd ~/ta-skills-plugin
 git clone https://github.com/patrickfang1124/TA-skills.git
-git clone TA-skills/ta-skills-0.8.2/ta-skills.bundle ta-skills-0.8.2
-cd ta-skills-0.8.2
+cd TA-skills/ta-skills-0.8.3/ta-skills
 python3 -m unittest discover -s tests
+```
+
+Continue only if the tests end with `OK`. Keep this folder because Codex
+uses it as the local marketplace.
+
+```bash
 codex plugin marketplace add "$PWD"
 codex plugin add ta-skills@zendesk-ta
 ```
-
-The test command must end with `OK`. Keep the `ta-skills-0.8.2` folder because
-Codex uses it as the local marketplace.
 
 If Terminal says `codex` is not found on a Mac, use the copy inside the ChatGPT
 app:
@@ -89,24 +89,30 @@ Quit and reopen the ChatGPT desktop app, then start a new chat. The skills
 appear in the skill picker as `ta-skills:<skill-name>`, for example
 `ta-skills:technical-discovery`.
 
-### Move to a newer upload
+### Upgrade from 0.8.2
 
-This GitHub repository stores each version as an uploaded bundle. Installed
-copies do not update when a new upload appears. To move to a newer version, run
-these commands. Replace `0.8.3` with the new version number.
+If you followed the previous local install guide, keep the 0.8.2 folder
+for rollback. Installed copies do not update automatically. Run:
 
 ```bash
-cd ~/ta-skills-plugin
-git -C TA-skills pull
-git clone TA-skills/ta-skills-0.8.3/ta-skills.bundle ta-skills-0.8.3
-cd ta-skills-0.8.3
+cd ~/ta-skills-plugin/TA-skills
+git pull --ff-only
+cd ta-skills-0.8.3/ta-skills
 python3 -m unittest discover -s tests
+```
+
+After `OK`, replace the local marketplace registration and reinstall:
+
+```bash
 codex plugin marketplace remove zendesk-ta
 codex plugin marketplace add "$PWD"
 codex plugin add ta-skills@zendesk-ta
 ```
 
-Restart the app, then start a new chat.
+Restart Codex and start a new chat. If your marketplace is managed, ask
+the maintainer for the pilot instead. To return to 0.8.2, repeat the last
+three commands from the original 0.8.2 plugin folder. Reinstalling a plugin
+does not undo routing changes.
 
 ## Start using it
 
@@ -127,18 +133,16 @@ plain words. Codex picks the matching skill for most requests.
 | `bro` | Restate the last answer in plain words | A shorter answer in the chat | Type `$ta-skills:bro` or select it in the skill picker. |
 | `report-problem` | Report a fault or suggest an improvement | A sanitized report. It sends only after you approve. | "Report a problem with this skill." |
 | `share-usage` | Show how often you used each skill | A count. It sends only after you approve. | "Share my TA skills usage." |
-| `install-multi-model` | Add Claude Opus to the Codex model picker | Local Codex settings, packages, and a local server | Type `$ta-skills:install-multi-model` or select it in the skill picker. |
+| `install-multi-model` | Set up or verify Astra 6.3 and Opus 5.5 | Approved local provider and picker settings, plus an adapter if needed | [Run the setup skill](#install-multi-model) |
 
 `bro` and `install-multi-model` are set to run only when you select them by
 name.
 
 ## Use the multi-model setup carefully
 
-TA Skills has two separate multi-model features. `council` gives one piece of
-work to three model providers for review. `install-multi-model` changes your
-local Codex setup so Claude Opus appears in the model picker. Use `council` when
-you need review. Run `install-multi-model` only when you need Claude Opus as a
-main chat model and your team has agreed to the setup.
+`council` sends one piece of work to three model providers for review.
+`install-multi-model` sets up models you can choose for your own Codex chats.
+You can use either skill independently.
 
 ### Council review
 
@@ -164,40 +168,41 @@ Before you start council:
 - Do not send, publish, submit, or merge work because council finished.
 
 The first time you use council in a workspace, send the prompt in
-[Council: start here](ta-skills-0.8.2/ta-skills/plugins/ta-skills/skills/council/START-HERE.md).
+[Council: start here](ta-skills-0.8.3/ta-skills/plugins/ta-skills/skills/council/START-HERE.md).
 Setup keeps your current login, default model, provider, and permissions. It
 reports which providers work and which access step is blocked.
 
 ### `install-multi-model`
 
+In a new Codex chat, select the skill by name or paste:
+
+```text
+$ta-skills:install-multi-model Set up Astra 6.3 and Opus 5.5 together in my Codex picker and verify both.
+```
+
+To test an existing setup without changing settings:
+
+```text
+$ta-skills:install-multi-model Verify Astra and Opus only.
+```
+
+Use your own Zendesk AI Gateway access. Complete sign-in locally. The skill
+checks for a compatible provider, proposes any changes and waits for approval.
+It reuses a working adapter and checks both the picker and its model routes.
+For an optional command-line profile, ask for "CLI profile only".
+
+Astra uses the OpenAI Responses route. Opus needs a local adapter to translate
+requests to Anthropic Messages. Both can share one provider and picker. An
+Astra-only CLI profile can connect directly without installing the adapter.
+
 > [!CAUTION]
-> `install-multi-model` changes how Codex on your machine reaches every model,
-> including GPT models. It runs third-party code with your Zendesk AI Gateway
-> credential. 
+> A new shared setup installs `bun@1.4.2` and `@bitkyc08/opencodex@2.50.0`.
+> OpenCodex handles Opus requests with your Gateway credential. Their own
+> dependencies can change. Confirm the setup is approved by your team first.
 
-The skill:
-
-- installs `bun@1.4.2` and `@bitkyc08/opencodex@2.50.0` into
-  `~/.codex/opencodex-runtime`
-- creates `~/.codex/gateway/` with a local server, token files, a model list,
-  and a request log
-- starts a local server on `127.0.0.1:10109`, or another free local port
-- routes GPT models to the Zendesk AI Gateway OpenAI route
-- routes Claude Opus through OpenCodex and the Gateway Anthropic route
-- backs up `~/.codex/config.toml`, then changes the active model provider
-
-The two top-level packages use exact versions, but their dependencies do not.
-`@bitkyc08/opencodex` handles Claude requests with your Gateway credential.
-
-Before it installs anything, the skill inspects your setup and shows the plan.
-It stops if Gateway access does not work, or if `~/.codex/gateway` or
-`~/.codex/opencodex-runtime` already exists. It tests GPT and Claude models
-before it changes your Codex settings. If a test fails, it leaves those
-settings unchanged.
-
-Keep the backup path and rollback steps from its final report. To roll back,
-stop the local server, restore `~/.codex/config.toml` from the backup, and
-restart Codex. Delete the two folders only if this run created them.
+The skill tests each requested model before a desktop switch. Save its backup
+paths and undo steps. After switching, start a new chat with each model and
+confirm your previous default still works.
 
 ## Learn each skill
 
@@ -287,7 +292,7 @@ supported hours, estimates, and unknown time separate. It never invents hours.
 hours" also checks Certinia.
 
 > [!IMPORTANT]
-> Version `0.8.2` keeps a rollout gate on. The skill only reads Certinia, stops at
+> Version `0.8.3` keeps a rollout gate on. The skill only reads Certinia, stops at
 > the review grid, and gives you a daily breakdown to copy plus Slack drafts. It
 > does not save drafts, submit time, or send Slack messages.
 
@@ -355,10 +360,10 @@ have a personal preference file.
 With the local install above, the skill saves the count as a Markdown file when
 you approve it. Paste it into a new issue only if you want to share it.
 
-### `install-multi-model`
+### Gateway model setup
 
-Use this skill only to add Claude Opus to the Codex model picker through the
-Zendesk AI Gateway. Read [the caution above](#install-multi-model) first.
+See [install-multi-model](#install-multi-model) to add or verify Astra and
+Opus together or individually.
 
 ## Keep customer data in the right place
 
@@ -378,11 +383,13 @@ data.
 
 ## What is still unproven
 
-The package passed 96 local tests on December 1, 2026. These checks still need a
-real Zendesk install:
+The pilot passed 102 local tests. Fresh plugin installation and a local
+upgrade from 0.8.2 passed in isolated Codex homes. Both models completed
+live CLI checks on one Zendesk Mac. These checks remain:
 
 - `aiaa-log-troubleshooter` on live Datadog logs
-- `install-multi-model`, including its rollback
+- a second Mac with fresh adapter dependencies, sign-in renewal, desktop chats
+  with both models and rollback
 - Certinia drafts, Certinia submission, and Slack sending for `billable-hours`
 - the connectors available to `customer-brief` and `billable-hours`
 - council access to all three provider families through approved routes
@@ -398,16 +405,17 @@ Run each skill on harmless work before you use it with a customer.
 
 | Path | What it contains |
 | --- | --- |
-| `ta-skills-0.8.2/ta-skills.bundle` | The complete Git repository with history. Its `main` and `stable` branches both point to commit `4571f31`. Install from this file. |
-| `ta-skills-0.8.2/ta-skills/` | A readable copy of the plugin files. It is missing hidden setup files, so do not install from it. |
-| `ta-skills-0.8.2/READ-ME-FIRST.txt` | The package note for version `0.8.2` |
+| [0.8.3 plugin](ta-skills-0.8.3/ta-skills/) | Installable marketplace with all 13 skills, manifests and tests. |
+| [0.8.3 bundle](ta-skills-0.8.3/ta-skills.bundle) | Git history for maintainers. `main` is the 0.8.3 pilot (`19fba23`), `stable` is 0.8.2 (`4571f31`). |
+| [Pilot instructions](ta-skills-0.8.3/READ-ME-FIRST.txt) | Installation, upgrade and rollback. |
+| [0.8.2](ta-skills-0.8.2/) | Previous upload. Install that version from its bundle. |
 
 Read these files for more detail:
 
-- [Original package README](ta-skills-0.8.2/ta-skills/README.md)
-- [Maintainer and rollout handoff](ta-skills-0.8.2/ta-skills/docs/HANDOFF.md)
-- [Skill decisions and inventory](ta-skills-0.8.2/ta-skills/docs/skills-inventory.md)
-- [Repository rules for agents](ta-skills-0.8.2/ta-skills/AGENTS.md)
+- [Package README](ta-skills-0.8.3/ta-skills/README.md)
+- [Maintainer and rollout handoff](ta-skills-0.8.3/ta-skills/docs/HANDOFF.md)
+- [Skill decisions and inventory](ta-skills-0.8.3/ta-skills/docs/skills-inventory.md)
+- [Repository rules for agents](ta-skills-0.8.3/ta-skills/AGENTS.md)
 
 ## Change a skill
 
@@ -417,9 +425,11 @@ Make changes in a clone of the bundle, then upload a new versioned bundle:
 2. Raise `version` in `plugins/ta-skills/.codex-plugin/plugin.json`.
 3. Run `python3 -m unittest discover -s tests -v`.
 4. Commit the change on `main`.
-5. Point `stable` at the release with `git branch -f stable main`.
-6. Create the release bundle with `git bundle create ta-skills.bundle main stable`.
-7. Upload it in a new folder, such as `ta-skills-0.8.3/`.
+5. Keep `stable` on the previously tested release until the pilot passes.
+   If only `origin/stable` exists locally, run `git branch stable origin/stable`.
+6. Create the pilot bundle with `git bundle create ta-skills.bundle main stable HEAD`.
+7. Add the bundle and an export of `main` including hidden files to a new
+   versioned folder. Verify the install before publishing.
 
 Keep credentials, customer data, and paths from your own machine out of the
 repository.

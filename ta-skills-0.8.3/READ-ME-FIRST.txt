@@ -1,0 +1,57 @@
+TA Skills 0.8.3 | Zendesk pilot | December 16, 2026
+
+Set up Astra 6.3 and Claude Opus 5.5 together with one Codex skill.
+Each person uses their own Zendesk AI Gateway access. Start with a Mac
+with Codex and Python 3.9+. A new shared adapter also needs npm and team
+approval to install Bun and OpenCodex. Astra alone can use a direct profile.
+
+Install the pilot
+
+1. Unzip the package and keep the extracted folder in a permanent location.
+   Open Terminal in the ta-skills-0.8.3 folder beside this file. Run:
+
+   cd ta-skills
+   python3 -m unittest discover -s tests
+
+   Check for OK. If Terminal can't find codex, use this in the same window:
+
+   alias codex='/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex'
+
+2. Upgrading a local 0.8.2 install only: keep the old folder for rollback,
+   note its location and remove the old local marketplace registration:
+
+   codex plugin marketplace remove zendesk-ta
+
+   Skip this step on a first install. For a managed marketplace, ask the
+   maintainer for the pilot instead of replacing that registration.
+
+3. From the same ta-skills directory, run:
+
+   codex plugin marketplace add "$PWD"
+   codex plugin add ta-skills@zendesk-ta
+
+4. Save your work, reopen Codex and start a new chat. Select the skill
+   by name or paste this request:
+
+   $ta-skills:install-multi-model Set up Astra 6.3 and Opus 5.5 together in my Codex picker and verify both.
+
+   For an optional CLI profile, say "CLI profile only" instead of asking
+   for the picker. For a check without edits, use:
+
+   $ta-skills:install-multi-model Verify Astra and Opus only.
+
+The skill checks access, proposes any changes and waits for approval.
+Complete sign-in locally. Never paste credentials into chat. Confirm both
+models answer in separate new chats before relying on the desktop setup.
+
+To undo routing, use the backup paths and steps reported by the skill.
+Changing the plugin version alone does not undo routing. To return to
+the previous local plugin, repeat steps 2 and 3 from the old plugin folder.
+
+Pilot scope
+
+Both CLI routes passed on one Zendesk Mac. New shared installations build
+the adapter locally from instructions. A teammate still needs to check
+fresh npm installation, sign-in renewal, desktop chats and rollback.
+See ta-skills/docs/HANDOFF.md. For maintainers, ta-skills.bundle contains
+the full repository with main at the 0.8.3 pilot and stable at 0.8.2.

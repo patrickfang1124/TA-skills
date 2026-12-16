@@ -1,0 +1,4 @@
+interface:
+  display_name: "Report a Problem"
+  short_description: "Write up a fault with a TA skill and file it after you approve"
+  default_prompt: "Report a problem with this skill."
