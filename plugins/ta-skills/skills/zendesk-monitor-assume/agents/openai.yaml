@@ -1,4 +1,4 @@
 interface:
   display_name: "Customer Zendesk Access"
   short_description: "Open a customer's Zendesk through Monitor, sandbox first"
-  default_prompt: "Open the customer's sandbox."
+  default_prompt: "Use $ta-skills:zendesk-monitor-assume to open the customer's sandbox."

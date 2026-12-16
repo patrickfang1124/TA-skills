@@ -3,6 +3,24 @@
 The original pilot was built on a personal Mac. The Gateway pilot below
 records the additional Zendesk checks for version 0.8.3.
 
+## 0.8.4 pilot
+
+The [installation guide](../README.md#install-the-plugin) now follows GitHub.
+To test automatic delivery, we installed 0.8.3 from a temporary HTTP Git
+server, advanced `main` to 0.8.4, and started each Codex app server in an
+isolated profile. Both the CLI (0.178.0) and the engine bundled with the Mac
+app (0.178.0-alpha.5) updated before any upgrade command. Each loaded 13
+skills and all 70 installed plugin files matched the new source. This test
+doesn't cover a long-running desktop session or an admin-managed workspace.
+
+The diagram script now preserves existing files by default. Choose a new
+`--out` folder for a revision. The brief and hours searches sort timestamps
+across offsets and report when no selected chat files could be read.
+Billable hours groups ready rows by date, customer, project and milestone.
+It never writes to Certinia or sends Slack messages. Any future submission
+workflow needs a separate review, duplicate checks and readback after each
+action. The Gateway and Council skills are unchanged from 0.8.3.
+
 ## Gateway pilot, December 16, 2026
 
 The install-multi-model skill now handles both GPT-6.3 Astra and Claude Opus
@@ -114,8 +132,8 @@ These could not be proven outside Zendesk.
 | Skills can read their own shared files | Each skill keeps its own copy of the shared pieces. Check that a skill reads its `references/` files, and whether it can read another skill's folder (`design-doc` and `technical-discovery` already call scripts in neighbouring skills). |
 | `bro` runs only when called | Confirm Codex honours `allow_implicit_invocation: false`: an unclear answer should not start `bro` on its own. |
 | Local chat search | Run `search_local_chats.py` from `customer-brief` inside a Codex chat. It should find recent chats, or report `"searched": false` with a reason if the sandbox cannot read them. |
-| Certinia from a Codex chat | Whether the chat has a browser that can open Certinia, and whether a saved draft can be edited or deleted afterwards. Then check submitting and sending a Slack message. Only after all three pass, remove the "Rollout gate" section from `billable-hours/SKILL.md` in a release. |
-| A rehearsal of the hours flow | On one real week: run "do my hours", approve the grid, then run it again and confirm nothing is submitted or sent twice. |
+| Certinia from a Codex chat | Confirm the TA can read their own timecard and identify existing rows. Keep this release read-only. |
+| A rehearsal of the hours flow | Run the read-only review twice for one week and check already recorded entries and unapproved estimates stay out of the remaining grid. |
 
 ## 5. What was verified on the personal Mac (2026-11-22)
 

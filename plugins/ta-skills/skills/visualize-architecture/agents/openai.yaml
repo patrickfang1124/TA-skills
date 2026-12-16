@@ -1,4 +1,4 @@
 interface:
   display_name: "Architecture Diagram"
-  short_description: "Draw editable sequence, swimlane and flowchart diagrams"
-  default_prompt: "Visualize the architecture of this solution."
+  short_description: "Draw editable sequence diagrams, swimlanes or flowcharts"
+  default_prompt: "Use $ta-skills:visualize-architecture to draw the systems and calls in this integration."

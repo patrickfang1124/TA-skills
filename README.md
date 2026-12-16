@@ -58,17 +58,17 @@ plain words. Codex picks the matching skill for most requests.
 | Skill | Use it to | It writes or sends | Start with |
 | --- | --- | --- | --- |
 | `technical-discovery` | Prepare for a call, run beside a live call, or follow up after it | A discovery record and optional questionnaire. It sends nothing. | "Prep me for my discovery call on this solution." |
-| `visualize-architecture` | Draw a sequence diagram, swimlane, or flowchart | An editable `.excalidraw` file and supporting diagram files | "Visualize the architecture of this solution." |
+| `visualize-architecture` | Draw a sequence diagram, swimlane, or flowchart | Editable diagram files. Preserves existing files by default. | "Draw the handoffs in this refund process." |
 | `design-doc` | Build the customer's technical design document | An HTML page, a ZIP, and separate internal notes. It sends nothing. | "Create the design document for this proof of concept." |
-| `stakeholders` | Map the people around an engagement and write updates | A stakeholder list, work summary, and updates. It sends only after you approve. | "Write this week's update for the customer and the account team." |
+| `stakeholders` | Map decision makers or draft updates for different audiences | Drafts in chat. Map or summary on request. Sends only after approval. | "Draft separate sponsor and account team updates." |
 | `customer-brief` | Catch up on every account or one account | A brief in the chat. It only reads. | "Brief me." |
-| `billable-hours` | Work out your week's billable hours | A ledger and review grid. In this version, it stops before saving in Certinia. | "Do my hours for last week." |
+| `billable-hours` | Reconcile time by date, customer, project and milestone | A ledger and daily grid. No Certinia writes or Slack sends. | "Prepare last week's hours and flag duplicates." |
 | `aiaa-log-troubleshooter` | Explain a slow reply, failed action, escalation, or missing answer | A diagnosis in the chat. It only reads. | "Conversation `<ID>` took a long time to reply. Why?" |
 | `zendesk-monitor-assume` | Open a customer's Zendesk through Monitor | A browser session. It changes nothing unless you ask. | "Open the customer's sandbox." |
 | `council` | Get independent reviews from three model providers | A review in the chat | "Set up council for this workspace." |
 | `bro` | Restate the last answer in plain words | A shorter answer in the chat | Type `$ta-skills:bro` or select it in the skill picker. |
 | `report-problem` | Report a fault or suggest an improvement | A sanitized report. It sends only after you approve. | "Report a problem with this skill." |
-| `share-usage` | Show how often you used each skill | A count. It sends only after you approve. | "Share my TA skills usage." |
+| `share-usage` | Count recorded chats per skill | Local summary. Sharing requires a separate request and approval. | "Show my usage over the last 30 days." |
 | `install-multi-model` | Set up or verify Astra 6.3 and Opus 5.5 | Approved local provider and picker settings, plus an adapter if needed | [Run the setup skill](#install-multi-model) |
 
 `bro` and `install-multi-model` are set to run only when you select them by

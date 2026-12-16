@@ -1,4 +1,4 @@
 interface:
   display_name: "Stakeholder Updates"
-  short_description: "List the people around an engagement and write each audience's update"
-  default_prompt: "Write this week's update for the customer and the account team."
+  short_description: "Map decision makers or draft updates for each audience"
+  default_prompt: "Use $ta-skills:stakeholders to draft separate customer and account team updates."

@@ -109,7 +109,7 @@ def main():
     print(f"## TA Skills usage, {first} to {last} ({days} days)")
     print()
     print(f"- **Plugin:** {manifest['name']} {manifest['version']}")
-    print(f"- **Chats that used a TA skill:** {chats}")
+    print(f"- **Recorded chats with a TA skill:** {chats}")
     print()
     print("| Skill | Chats |")
     print("| --- | --- |")
@@ -117,7 +117,7 @@ def main():
         print(f"| {skill} | {number} |")
     unused = [skill for skill in bundled if skill not in per_skill]
     print()
-    print("- **Not used in this period:** " + (", ".join(unused) or "none"))
+    print("- **No recorded use in this period:** " + (", ".join(unused) or "none"))
     print("- **Skills with a personal preference file:** " + (", ".join(preferences) or "none"))
     print()
     repository = environment.collect()[1] if environment else None

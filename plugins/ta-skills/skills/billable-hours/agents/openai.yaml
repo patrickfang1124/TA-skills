@@ -1,4 +1,4 @@
 interface:
   display_name: "Billable Hours"
-  short_description: "Work out the week's hours, review the grid, then fill Certinia"
-  default_prompt: "Do my hours for last week."
+  short_description: "Review daily hours and prepare manual Certinia entries"
+  default_prompt: "Use $ta-skills:billable-hours to prepare last week's hours and flag what's missing."

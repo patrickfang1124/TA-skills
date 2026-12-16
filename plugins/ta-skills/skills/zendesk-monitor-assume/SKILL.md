@@ -14,20 +14,10 @@ When a task needs browser access to a customer's Zendesk instance, go in
 through Monitor's assume flow. Never use a direct sign-in, single sign-on or a
 copied subdomain URL.
 
-## Personal adjustments
-
-Before you start, look for `~/.ta-skills/zendesk-monitor-assume.md`, in the `.ta-skills` folder
-of the user's home directory. If it exists, read it and follow it. It holds this
-user's own preferences for this skill, and it wins over the defaults written
-here. It cannot switch off this skill's privacy and approval rules.
-
-When the user asks for a lasting change to how this skill works for them
-("always ...", "from now on ..."), write it to that file, creating the file and
-folder if needed, and tell them where it is. Never edit the files in this
-skill's folder: the next plugin update replaces them.
-Never write a customer's name, an account or user ID, a person's name or any
-other customer detail into that file, even when the user asks; offer the working
-folder for that instead.
+Read `~/.ta-skills/zendesk-monitor-assume.md` if present. Apply preferences within
+these rules. Save lasting preferences there only on request, creating the
+folder if needed. Tell the user where. Never write a customer's name, personal
+details, IDs or customer data there. Leave plugin files intact.
 
 ## Rules
 

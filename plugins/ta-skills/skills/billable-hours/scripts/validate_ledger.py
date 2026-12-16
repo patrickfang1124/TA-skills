@@ -54,6 +54,7 @@ def validate(data):
     daily = defaultdict(float)
     totals = {"ready_minutes": 0, "ready_tracked_or_reported_minutes": 0, "ready_accepted_estimate_minutes": 0, "already_recorded_billable_minutes": 0, "review_estimate_minutes": 0, "unquantified_rows": 0, "review_rows": 0, "excluded_rows": 0}
     by_customer = defaultdict(float)
+    grid = {}
     for index, row in enumerate(entries):
         if not isinstance(row, dict):
             errors.append("Row " + str(index + 1) + " must be an object.")
@@ -111,6 +112,8 @@ def validate(data):
                 fail("ready work requires confirmed billability")
             if not nonempty(row.get("customer")) or not nonempty(row.get("project")):
                 fail("ready work requires a customer and project")
+            if row.get("milestone") is not None and not nonempty(row["milestone"]):
+                fail("milestone must be a name or null")
         if counted:
             if not has_minutes or basis == "unknown":
                 fail("ready/already-recorded work requires a known duration")
@@ -149,7 +152,14 @@ def validate(data):
             totals["ready_minutes"] += minutes
             key = "ready_accepted_estimate_minutes" if basis == "estimated" else "ready_tracked_or_reported_minutes"
             totals[key] += minutes
-            by_customer[str(row.get("customer", ""))] += minutes
+            customer, project = str(row.get("customer", "")), str(row.get("project", ""))
+            by_customer[customer] += minutes
+            milestone = str(row.get("milestone") or "")
+            group = grid.setdefault((day, customer, project, milestone), {
+                "date": day.isoformat(), "customer": customer, "project": project,
+                "milestone": milestone or None, "minutes": 0, "row_ids": []})
+            group["minutes"] += minutes
+            group["row_ids"].append(row.get("id"))
         elif status == "already_recorded" and billing == "confirmed" and has_minutes:
             totals["already_recorded_billable_minutes"] += minutes
         elif status == "review":
@@ -184,6 +194,7 @@ def validate(data):
         elif minutes > 12 * 60:
             warnings.append(str(day) + ": more than 12 counted hours in one day; check for double counting.")
     totals["ready_by_customer_minutes"] = dict(by_customer)
+    totals["ready_grid"] = [grid[key] for key in sorted(grid)]
     return {"valid": not errors, "errors": errors, "warnings": warnings, "totals": None if errors else totals, "boundary": "Structural and interval checks only; verify evidence, attendance, billing authorization, and live destination separately."}
 
 

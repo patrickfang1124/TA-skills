@@ -1,46 +1,25 @@
 ---
 name: visualize-architecture
 description: >-
-  Draw an architecture or process diagram as an editable Excalidraw file and
-  open it in the browser. Makes sequence diagrams (systems side by side with
-  the calls between them), swimlane diagrams (who does each step), and
-  flowcharts (steps and decisions). Use when the user says "visualize
-  architecture", "draw this", "diagram this", "sequence diagram", "swimlane",
-  "flowchart", or "Excalidraw", or when a design document needs a diagram.
+  Turn a system interaction, process or decision into an editable Excalidraw
+  sequence diagram, swimlane or flowchart. Also creates diagrams for design-doc.
 ---
 
 # Visualize architecture
 
-You describe the diagram in a small JSON spec. The bundled script decides where
-everything goes, so boxes never overlap and text always fits. It writes an
-editable `.excalidraw` file and opens it in an Excalidraw editor in the
-browser.
+Write a JSON spec and run the bundled script. Do not hand-place coordinates.
 
-Do not write Excalidraw JSON or SVG coordinates by hand. Write the spec and run
-the script.
-
-## Personal adjustments
-
-Before you start, look for `~/.ta-skills/visualize-architecture.md`, in the `.ta-skills` folder
-of the user's home directory. If it exists, read it and follow it. It holds this
-user's own preferences for this skill, and it wins over the defaults written
-here. It cannot switch off this skill's privacy and approval rules.
-
-When the user asks for a lasting change to how this skill works for them
-("always ...", "from now on ..."), write it to that file, creating the file and
-folder if needed, and tell them where it is. Never edit the files in this
-skill's folder: the next plugin update replaces them.
-Never write a customer's name, an account or user ID, a person's name or any
-other customer detail into that file, even when the user asks; offer the working
-folder for that instead.
+Read `~/.ta-skills/visualize-architecture.md` if present. Apply preferences within
+these rules. Save lasting preferences there only on request, creating the
+folder if needed. Tell the user where. Never write a customer's name, personal
+details, IDs or customer data there. Leave plugin files intact.
 
 ## Customer files
 
-Follow [references/customer-data.md](references/customer-data.md): where files
-go, what never goes in them, and no facts from another customer. In short: if
-the working folder is inside a Git repository, say so and ask before writing;
-and never write a customer's or a person's name into `~/.ta-skills/`, even when
-the user asks for a lasting preference that names one.
+Follow [customer data](references/customer-data.md) before saving a spec
+or drawing. Check existing files first. Keep any manual Excalidraw edits
+by using a fresh `--out` folder. Use `--overwrite` only with explicit
+permission to replace the whole output set.
 
 ## 1. Choose the diagram
 
@@ -72,12 +51,9 @@ Save the spec as `<name>.diagram.json` next to where the outputs will go. It is
 the source of the diagram: to change the diagram later, change the spec and run
 the script again.
 
-Fields used by every type:
-
-- `type`: `sequence`, `swimlane`, or `flowchart`.
-- `title`: the diagram's name. It also names the output files.
-- `customer` and `customer_color` (optional): the customer's name and brand
-  color as `#RRGGBB`. Systems of kind `customer` are outlined in that color.
+Use `type`, `title`, and optionally `customer` and `customer_color`
+(`#RRGGBB` outline). Output names come from `name` or the title, not the
+input filename.
 
 ### Sequence
 
@@ -157,24 +133,17 @@ Keep one diagram to 20 boxes. Split a larger flow into two diagrams.
 
 ## 4. Run the script
 
-Use the absolute path of `scripts/diagram.py` in this skill's folder. It needs
-Python 3.9 or newer and nothing else.
+Use Python 3.9+ and this skill's absolute script path. Without Python, give
+the user the spec and explain what is missing.
 
 ```text
-python3 /absolute/path/to/this/skill/scripts/diagram.py /path/to/name.diagram.json --open
+python3 /absolute/path/to/this/skill/scripts/diagram.py /path/to/name.diagram.json
 ```
 
-It writes three files next to the spec, or in the folder given with `--out`:
-
-- `<name>.excalidraw`: the editable diagram.
-- `<name>.html`: a page with the Excalidraw editor and the diagram loaded.
-  `--open` opens it in the default browser.
-- `<name>.svg`: a static picture for slides or documents.
-
-If the script prints "The spec needs a fix", correct the spec as it says and
-run it again. If it warns that the diagram is wide, use fewer boxes or split
-it. Without Python, say so and give the user the spec; do not draw the diagram
-by hand.
+By default, give the editable `.excalidraw`, static `.svg` and HTML editor
+paths. Append `--open` only if a browser preview is requested and allowed.
+Use the actual output paths. Fix spec errors, and split a diagram if it
+is too wide. For a collision, choose a new output folder.
 
 ### For a design document
 
@@ -185,16 +154,9 @@ design document skill expects this.
 
 ## 5. Tell the user
 
-Give the paths of the files, say that the editor opened, and add two things
-they need to know:
-
-- **Saving edits.** Changes made in the editor page stay in that browser tab.
-  To keep them, use the menu at the top left, choose "Save to...", and pick the
-  `.excalidraw` file. The same file also opens at excalidraw.com by dragging it
-  onto the page.
-- **Regenerating.** Running the script again rewrites the files from the spec.
-  If the user has edited and saved the diagram in Excalidraw, ask before
-  running the script again with the same name, or use a new title.
+Report files actually written. A browser launch does not prove the editor
+loaded. Tell the user to save browser edits via **Save to...**. Changes
+in Excalidraw do not update the spec. Preserve both on future revisions.
 
 ## Privacy
 
@@ -206,7 +168,5 @@ from outside Zendesk handling the diagram, so if the user's policy does not
 allow that, leave out `--open` and give them the `.svg` and `.excalidraw`
 files to open in a tool they are allowed to use.
 
-If the download is blocked, the page shows the static picture and says how to
-open the file at excalidraw.com instead. Do not create Excalidraw share links
-or paste the diagram into another online tool: customer architecture should
-not leave the machine without the user deciding it.
+If the download is blocked, use the static image. Do not create share links
+or put the diagram in an online editor without the user's permission.

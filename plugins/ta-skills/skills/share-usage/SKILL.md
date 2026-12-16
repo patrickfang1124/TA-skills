@@ -1,34 +1,18 @@
 ---
 name: share-usage
 description: >-
-  Show how often each TA skill has been used on this machine, and share that
-  count with the people who maintain the TA Skills plugin if the user agrees.
-  Counts only: no chat text, file names or customer names. Use when the user
-  says "share my TA skills usage", "show my skill usage", "which skills do I
-  use", or "send usage to the maintainers".
+  Count recorded chats using each TA skill on this machine. Use for local
+  usage questions or an explicit request to share counts with maintainers.
 ---
 
 # Share usage
 
-The maintainers improve the skills that get used and fix or drop the ones that
-do not. This skill gives them a count, and only when the user chooses to send
-it. Nothing is recorded while other skills run, and nothing is sent without a
-yes.
+Default to local counts. Nothing is sent without approval.
 
-## Personal adjustments
-
-Before you start, look for `~/.ta-skills/share-usage.md`, in the `.ta-skills` folder
-of the user's home directory. If it exists, read it and follow it. It holds this
-user's own preferences for this skill, and it wins over the defaults written
-here. It cannot switch off this skill's privacy and approval rules.
-
-When the user asks for a lasting change to how this skill works for them
-("always ...", "from now on ..."), write it to that file, creating the file and
-folder if needed, and tell them where it is. Never edit the files in this
-skill's folder: the next plugin update replaces them.
-Never write a customer's name, an account or user ID, a person's name or any
-other customer detail into that file, even when the user asks; offer the working
-folder for that instead.
+Read `~/.ta-skills/share-usage.md` if present. Apply preferences within
+these rules. Save lasting preferences there only on request, creating the
+folder if needed. Tell the user where. Never write a customer's name, personal
+details, IDs or customer data there. Leave plugin files intact.
 
 ## 1. Count
 
@@ -46,21 +30,15 @@ yourself, and do not add anything from them to the summary.
 
 ## 2. Show
 
-Show the user the summary exactly as printed, without the last line. Then say
-in one or two sentences what it contains: the plugin version, the number of
-chats per skill, the skills not used, and the names of skills that have a
-personal preference file. It contains no chat text, no file or folder names
-and no customer names.
-
-Send the counts as they are. Do not add a comment or any other text to the
-summary: free text could carry a customer's name into the repository. For
-feedback in words, use the report-a-problem skill, which removes such details.
+Show only the summary, excluding the destination line. Describe it as
+recorded chats, not individual runs or proof of non-use. If the user asked
+only to see usage, stop here. Never append chat text, file paths or commentary
+to a shared report.
 
 ## 3. Send, only on a yes
 
-Ask whether to send it. Send only after the user says yes, and send once. The
-last line the script printed, "Send the summary to", is the repository's
-address.
+If sharing was requested, show the destination from the final line and
+ask for approval. Send the unchanged summary once, only on approval.
 
 - **GitHub's command-line tool is present and signed in** (`gh auth status`
   succeeds) and the repository is known: save the summary to a temporary file

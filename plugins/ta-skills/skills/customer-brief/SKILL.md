@@ -1,40 +1,20 @@
 ---
 name: customer-brief
 description: >-
-  Catch a Technical Architect up across all their customer accounts, or on one
-  account: what each customer is waiting on, what changed, what was decided,
-  open commitments and owners, and the TA's next actions, from email, Slack,
-  calendar, zdtechservices tickets and local chats. Read-only. Use when the
-  user says "brief me", "catch me up", "catch me up on <customer>", "what's on
-  my plate today", "what do I owe customers", or asks for project status or
-  open customer requests. It is for the TA's own catch-up: use stakeholders to
-  write an update for other people, and billable-hours when the question is
-  about hours.
+  Give a TA a private catch-up on one customer or all accounts. Use for
+  "brief me", "what do I owe?" or "what changed since yesterday?" For
+  updates to send use stakeholders. For hours use billable-hours.
 ---
 
 # Customer brief
 
-Answer four questions for each account: what does the customer need, what has
-happened, what remains, and what should the TA do next. Answer in the chat
-unless the user asks for a file.
+Report in chat unless asked for a file. Read only. No sending, ticket edits,
+time entry or project notes.
 
-A brief only reads. It does not send messages, change tickets, enter time or
-save project notes.
-
-## Personal adjustments
-
-Before you start, look for `~/.ta-skills/customer-brief.md`, in the `.ta-skills` folder
-of the user's home directory. If it exists, read it and follow it. It holds this
-user's own preferences for this skill, and it wins over the defaults written
-here. It cannot switch off this skill's privacy and approval rules.
-
-When the user asks for a lasting change to how this skill works for them
-("always ...", "from now on ..."), write it to that file, creating the file and
-folder if needed, and tell them where it is. Never edit the files in this
-skill's folder: the next plugin update replaces them.
-Never write a customer's name, an account or user ID, a person's name or any
-other customer detail into that file, even when the user asks; offer the working
-folder for that instead.
+Read `~/.ta-skills/customer-brief.md` if present. Apply preferences within
+these rules. Save lasting preferences there only on request, creating the
+folder if needed. Tell the user where. Never write a customer's name, personal
+details, IDs or customer data there. Leave plugin files intact.
 
 ## Rules that always apply
 
@@ -52,15 +32,15 @@ folder for that instead.
 - **One account** ("catch me up on <customer>"): resolve the customer's names
   and aliases, and the engagement if the customer has several.
 - **Window:** from the start of the previous working day to now, unless the
-  user says otherwise. State the window at the top of the brief. Open
-  commitments from before the window stay in the brief even when nothing
-  happened to them in the window.
+  user says otherwise. Carry older open commitments forward.
 
 ## 2. Gather
 
-Find which connectors this chat has (Gmail, Slack, Google Calendar, Zendesk,
-Drive, Gong or others) and use each one that is connected. Run independent
-searches together. Search every alias of each account.
+Use the connected sources relevant to the request. Respect a named source
+or a supplied packet. Run independent searches together, include aliases and
+check pagination. For a single customer, stay within that engagement. For a
+repeat brief in this chat, overlap the previous end slightly and revisit
+open threads even when they predate the window.
 
 - **Email:** the latest message from the customer and the TA's latest reply
   in the same thread. Search Sent to check what the TA has already promised or
@@ -82,24 +62,21 @@ searches together. Search every alias of each account.
   python3 /absolute/path/to/this/skill/scripts/search_local_chats.py --query "<name>" --query "<alias>" --since <date> --through <date> --limit 200
   ```
 
-  If the result says `"truncated": true`, it is partial: say so, or narrow the
-  search and run it again.
-
-  It reads the user's Codex chats without changing them and prints short
-  excerpts with their chat, line and time. Excerpts are leads, not proof that
-  work was done. If it reports `"searched": false`, say local chats were not
-  searched and why. Never paste whole transcripts or anything that looks like a
-  credential.
+  Treat excerpts as leads. Never paste transcripts or credentials. If
+  `searched` is false, report the reason. If results are truncated, narrow
+  and retry or label them partial. Account for unreadable chats and undated
+  results. Never infer a work date from a file timestamp.
 
 If a source is not connected or a search fails, say so in the coverage note
 and continue with the rest. Do not install integrations or use browser tokens
 to get around a missing connector. If browser access to a customer's Zendesk
 is needed, use the Zendesk Monitor access skill.
 
-On a repeat brief in the same chat, search from the last brief's end with a
-small overlap, and re-read the threads that matter.
-
 ## 3. Reconcile
+
+Merge duplicates across sources. Count a request, its forwarded email and
+a ticket copy as one commitment. A draft is not a sent reply. If a promise
+was fulfilled, remove it from the action list and cite the completion.
 
 For each item, establish: what was asked for, the owner, the current state,
 the deadline (stated, inferred or unknown), what it is waiting on, and the
@@ -117,14 +94,17 @@ source.
 
 ## 4. Write the brief
 
-1. **One opening sentence** naming what is waiting on the TA today, or saying
-   nothing is.
-2. **The TA's actions**, most urgent first: the action, the account, the
-   deadline, and a link to the source.
-3. **Per account**, only where something changed or is open: what changed or
-   was decided, the latest reply sent, and open items owned by others.
-4. **Coverage**, at the end: which sources were searched, for which window,
-   and which could not be searched. Never call an unsearched source checked.
+Open with the most urgent action and date. If nothing is due, qualify that
+finding by the sources actually checked. Never turn missing access into an
+all-clear.
+
+- **You owe:** one line per action, soonest deadline first. Include account,
+  concrete next step, date or "no date agreed", and a source link or locator.
+- **Waiting on others:** owner, dependency and next checkpoint. Separate
+  unanswered requests from confirmed commitments.
+- **Changed:** only decisions or completed replies that matter. Don't repeat
+  items above. On a repeat brief, highlight what closed since the last one.
+- **Coverage:** exact window, checked sources and gaps.
 
 Keep it short. Leave out accounts with nothing new and nothing open, and list
 their names in one line under Coverage. Do not draft replies, documents or

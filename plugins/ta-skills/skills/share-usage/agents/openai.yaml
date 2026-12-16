@@ -1,4 +1,4 @@
 interface:
   display_name: "Share Usage"
-  short_description: "Count how often you used each TA skill and share it if you agree"
-  default_prompt: "Share my TA skills usage."
+  short_description: "Count recorded chats per TA skill on this machine"
+  default_prompt: "Use $ta-skills:share-usage to show my TA skill usage over the last 30 days."

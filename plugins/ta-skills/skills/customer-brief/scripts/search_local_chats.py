@@ -189,7 +189,8 @@ def search(args):
                 if matcher and not matcher.search(text):
                     continue
                 dt = parse_timestamp(stamp)
-                local_date = dt.astimezone(zone).date() if dt else None
+                # With no explicit zone, use the machine's offset on the work date.
+                local_date = dt.astimezone(zone if args.timezone else None).date() if dt else None
                 if local_date and ((since and local_date < since) or (through and local_date > through)):
                     continue
                 fingerprint = hashlib.sha256((role + "\n" + str(stamp or "") + "\n" + " ".join(text.split())).encode()).digest()
@@ -216,7 +217,12 @@ def search(args):
         warnings.append("Title search is incomplete: it skips chats whose title and first message do not match.")
     if undated:
         warnings.append("Undated matches have no known work date. Do not assign them to the period from file dates.")
-    matches.sort(key=lambda x: x["timestamp"] or "", reverse=True)
+    if not stats["chats_scanned"] and stats["unreadable_chats"]:
+        return {"searched": False, "not_searched_reason": "No selected chat files could be read.",
+                "queries": queries, "period": period, "coverage": stats, "warnings": warnings,
+                "total_matches": 0, "matches": [], "total_undated_matches": 0, "undated_matches": []}
+    earliest = datetime.min.replace(tzinfo=timezone.utc)
+    matches.sort(key=lambda x: parse_timestamp(x["timestamp"]) or earliest, reverse=True)
     if len(matches) > args.limit or len(undated) > args.limit:
         warnings.append("Only the {} newest matches are shown out of {}. This is a partial result: "
                         "narrow the search with --query, or raise --limit.".format(args.limit, len(matches)))

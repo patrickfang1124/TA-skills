@@ -16,6 +16,7 @@ Each row:
 | `work_id` | Stable identity of the actual activity, shared across duplicate representations. Only one non-excluded row per work_id/local date. |
 | `date` | Work date in the period timezone. |
 | `customer`, `project`, `description` | Actual engagement and concise work performed; preserve substantive source descriptions. Unknown mapping stays review. |
+| `milestone` | Exact milestone name when required. Omit or use null when none applies. If the required milestone is unknown, keep the row in review. |
 | `minutes` | Positive number, or null for unquantified work; never NaN/infinity. |
 | `duration_basis` | `tracked`, `user_reported`, `estimated`, `unknown`. Unknown requires null minutes. |
 | `status` | `ready`, `review`, `already_recorded`, `excluded`. |
@@ -30,6 +31,11 @@ Each row:
 One activity crossing midnight becomes two rows with the same `work_id` and different dates. Overlapping recorded intervals are flagged even across customers or against already-recorded/review work. Excluded rows do not count or block. For unresolved shared allocations, use review rows and explain the allocation; do not invent disjoint clock intervals.
 
 All ready rows need a customer, project, known duration, confirmed billability, and the evidence references above. `already_recorded` means a matching current destination entry was read back; add `destination_ref` pointing to that evidence. Nonbillable already-recorded rows can represent existing internal/PTO time for overlap checks but are excluded from customer-billable totals. Review rows can retain proposed estimates without acceptance. Excluded rows should explain why in `exclusion_reason`.
+
+After reconciliation, validate again. `totals.ready_grid` groups only ready
+minutes by date, customer, project and milestone. Use each group's `row_ids`
+to compose its note from the original entries. Already recorded, review and
+excluded work never appears in this grid. Invalid ledgers have no totals.
 
 Example of one ready row inside `entries`:
 

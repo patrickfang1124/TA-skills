@@ -1,4 +1,4 @@
 interface:
   display_name: "AI Agent Log Diagnosis"
-  short_description: "Trace one AI agent conversation through the Datadog logs"
-  default_prompt: "This conversation took a long time to reply. Why?"
+  short_description: "Trace one AI agent conversation and explain what happened"
+  default_prompt: "Use $ta-skills:aiaa-log-troubleshooter to explain the delay in this AI agent conversation."

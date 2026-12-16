@@ -1,41 +1,20 @@
 ---
 name: technical-discovery
 description: >-
-  Run technical discovery for a customer solution, one question at a time,
-  until requirements, constraints and unknowns are explicit, then write a
-  discovery record with a requirement register. Three modes: prepare for a
-  customer call, run alongside a live call from pasted answers, or follow up
-  on a call transcript or notes. Can also turn open questions into a
-  questionnaire for the customer's technical owner. Use when the user says
-  "grill me", "technical discovery", "discovery questions", "prep me for the
-  call", "what should I ask next", "follow up on this call", "write a
-  questionnaire", or "pressure-test this design", or needs to settle
-  requirements before a technical design document (TDD) or proof of concept.
+  Prepare for a technical discovery call, suggest the next live question,
+  or turn notes into a requirement register or customer questionnaire.
+  Use to resolve scope and design blockers, not to draft a status update.
 ---
 
 # Technical discovery
 
-A design built on an unexamined assumption fails late, when it is expensive to
-change. This skill finds those assumptions before any design is written. It
-ends with a discovery record that separates what is confirmed, what is assumed
-and what is unknown, and names who can settle each unknown.
+Separate confirmed requirements, assumptions and unknowns. Name what would
+settle each blocker. Do not design, change systems or contact people.
 
-It does not design the solution, change any system, or contact anyone.
-
-## Personal adjustments
-
-Before you start, look for `~/.ta-skills/technical-discovery.md`, in the `.ta-skills` folder
-of the user's home directory. If it exists, read it and follow it. It holds this
-user's own preferences for this skill, and it wins over the defaults written
-here. It cannot switch off this skill's privacy and approval rules.
-
-When the user asks for a lasting change to how this skill works for them
-("always ...", "from now on ..."), write it to that file, creating the file and
-folder if needed, and tell them where it is. Never edit the files in this
-skill's folder: the next plugin update replaces them.
-Never write a customer's name, an account or user ID, a person's name or any
-other customer detail into that file, even when the user asks; offer the working
-folder for that instead.
+Read `~/.ta-skills/technical-discovery.md` if present. Apply preferences within
+these rules. Save lasting preferences there only on request, creating the
+folder if needed. Tell the user where. Never write a customer's name, personal
+details, IDs or customer data there. Leave plugin files intact.
 
 ## Rules that always apply
 
@@ -74,18 +53,14 @@ customer said, and you reply with one question to ask next and one line on why
 it matters. Keep each reply under 40 words. Record the answer in the running
 log with "customer said, in the call" as its source.
 
-Example prompts:
-
-- Prep: "Prep me for tomorrow's discovery call on the order lookup
-  integration. Here are my notes."
-- Live: "They said orders live in their ERP and the API needs a VPN. What do I
-  ask next?"
-- After the call: "Here's the transcript. Follow up on the gaps and write the
-  record."
+When the user requests just a question list or a questionnaire, produce it
+directly from the evidence. Do not require an interview or a second file.
+For a transcript, draft the record first and flag missing answers there.
+In live mode, retain the log in context and defer the file until the call ends.
 
 ## 3. Ask
 
-- Ask one question per turn. Several at once get partial answers.
+- Ask one question per interactive turn. A written question list is not an interview.
 - Give a recommended answer only when the evidence supports one, and say what
   the evidence is. Otherwise ask a neutral question that leaves room for any
   answer. A forced guess anchors the person answering.
@@ -101,9 +76,8 @@ Example prompts:
   problem it solves and whether a simpler native feature already covers it.
 - Accept "I don't know". Record it as an unknown with an owner and move on. Do
   not ask the same thing twice.
-- Say roughly how many questions remain. Stop when the remaining questions
-  would not change the design, or when the user says to stop, and go to the
-  record.
+- Stop when an answer would no longer change a decision or the user says
+  to stop. Give a remaining count only if known and useful outside live mode.
 
 ## 4. Areas to cover
 
@@ -147,7 +121,8 @@ its answer would change the record.
 
 ## 6. Write the discovery record
 
-Write one Markdown file named `discovery-<short-name>.md` in the working
+Skip this step for questions only or an ongoing call. Otherwise write
+`discovery-<short-name>.md` in the working
 folder, or where the user asks. Use this structure:
 
 ```markdown
@@ -216,8 +191,7 @@ assumed, and unknown, and which unknowns block the design.
 When the open questions need someone else, such as the customer's technical
 owner, write a questionnaire they can fill in on their own time.
 
-1. Ask who it goes to and what they know that the TA does not, in one
-   question.
+1. Ask about the recipient only if the material doesn't identify their role.
 2. Take the questions from the Unknown list and the questions for the
    customer. Do not add new topics.
 3. Write `questionnaire-<short-name>.md` in the working folder from
@@ -233,9 +207,9 @@ folder:
 python3 /absolute/path/to/design-doc/scripts/check_customer_safe.py questionnaire-<short-name>.md --customer "<customer name>"
 ```
 
-When an account list file exists in the working folder, add
-`--accounts <that file>` so other customers' names are checked too. The
-`--customer` name is always needed.
+Use `--accounts <file>` only with a current account list from this run.
+Otherwise state that other customer names were not checked. If the checker
+or customer name is unavailable, label the document an unchecked draft.
 
 Fix what it prints. Report "automated checks passed", never "customer safe",
 and tell the TA to read the questionnaire once themselves before sending it.

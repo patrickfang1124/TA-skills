@@ -4,6 +4,7 @@ Run from the repository root: python3 -m unittest discover -s tests -v
 """
 import io
 import json
+import sqlite3
 import sys
 import tempfile
 import unittest
@@ -34,7 +35,31 @@ def chat(folder, name, *messages):
 
 class SearchLocalChats(unittest.TestCase):
     def setUp(self):
-        self.home = Path(tempfile.mkdtemp())
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.home = Path(folder.name)
+
+    def test_limited_search_returns_the_latest_instant_across_time_zones(self):
+        chat(self.home, "one", ("2026-11-18T00:15:00+02:00", "Acme draft"),
+             ("2026-11-17T23:15:00Z", "Acme sent"))
+        result = run("--query", "Acme", "--codex-home", str(self.home), "--limit", "1")
+        self.assertEqual(result["matches"][0]["excerpt"], "Acme sent")
+        self.assertTrue(result["truncated"])
+
+    def test_index_alone_cannot_prove_a_search_ran(self):
+        db = sqlite3.connect(self.home / "state_1.sqlite")
+        self.addCleanup(db.close)
+        db.execute("CREATE TABLE threads (id, rollout_path, source, title, first_user_message)")
+        db.execute("INSERT INTO threads VALUES ('old', ?, 'cli', 'Acme', '')", (str(self.home / "missing.jsonl"),))
+        db.commit()
+        result = run("--query", "Acme", "--codex-home", str(self.home))
+        self.assertFalse(result["searched"])
+        self.assertTrue(result["not_searched_reason"])
+        chat(self.home, "current", ("2026-11-17T23:15:00Z", "Acme sent"))
+        partial = run("--query", "Acme", "--codex-home", str(self.home))
+        self.assertTrue(partial["searched"])
+        self.assertEqual(partial["coverage"]["unreadable_chats"], 1)
+        self.assertEqual(partial["total_matches"], 1)
 
     def test_timestamps_parse_on_python_39(self):
         for value in ("2026-11-17T15:04:05Z", "2026-11-17T15:04:05.1Z", "2026-11-17T15:04:05.1234567+00:00",

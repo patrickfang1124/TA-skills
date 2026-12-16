@@ -1,6 +1,6 @@
 interface:
   display_name: "Bro (plain language)"
-  short_description: "Say the last answer again in plain words"
-  default_prompt: "Bro, say that plainly."
+  short_description: "Restate the last answer in everyday language"
+  default_prompt: "Use $ta-skills:bro to say that plainly and keep the key caveats."
 policy:
   allow_implicit_invocation: false

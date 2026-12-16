@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lay out an architecture diagram from a small JSON spec.
 
-Usage: python3 diagram.py spec.json [--out DIR] [--open] [--fragment]
+Usage: python3 diagram.py spec.json [--out DIR] [--open] [--fragment] [--overwrite]
 
 Writes, next to the spec or in --out:
   <name>.excalidraw     the editable diagram (opens in Excalidraw)
@@ -778,6 +778,7 @@ def main(argv=None):
     parser.add_argument("--out", type=Path, help="folder to write into (default: the spec's folder)")
     parser.add_argument("--open", action="store_true", help="open the editor page in the default browser")
     parser.add_argument("--fragment", action="store_true", help="also write the block for the design document page")
+    parser.add_argument("--overwrite", action="store_true", help="replace existing outputs, including manual edits")
     args = parser.parse_args(argv)
     try:
         spec = json.loads(args.spec.read_text(encoding="utf-8"))
@@ -791,18 +792,29 @@ def main(argv=None):
     folder = args.out or args.spec.parent
     folder.mkdir(parents=True, exist_ok=True)
     name = result["name"]
-    written = {}
-    for suffix, content in ((".excalidraw", json.dumps(result["excalidraw"], indent=1)), (".html", result["html"]),
-                            (".svg", result["svg"])) + (((".fragment.html", result["fragment"]),) if args.fragment else ()):
-        target = folder / (name + suffix)
-        target.write_text(content, encoding="utf-8")
-        written[suffix] = str(target.resolve())
+    outputs = {".excalidraw": json.dumps(result["excalidraw"], indent=1),
+               ".html": result["html"], ".svg": result["svg"]}
+    if args.fragment:
+        outputs[".fragment.html"] = result["fragment"]
+    paths = {suffix: folder / (name + suffix) for suffix in outputs}
+    for path in paths.values():
+        if path.is_symlink() or (path.exists() and not path.is_file()):
+            print(f"Cannot replace {path.name}. Choose another --out folder.", file=sys.stderr)
+            return 2
+        if path.exists() and not args.overwrite:
+            print(f"{path.name} already exists. Use a new --out folder or --overwrite to replace the set.",
+                  file=sys.stderr)
+            return 2
+    for suffix, path in paths.items():
+        with path.open("w" if args.overwrite else "x", encoding="utf-8") as stream:
+            stream.write(outputs[suffix])
+    written = {suffix: str(path.resolve()) for suffix, path in paths.items()}
     print(json.dumps(dict(status="written", files=written, size=dict(width=result["size"][0], height=result["size"][1])), indent=1))
     if result["size"][0] > 820:
         print("Note: this diagram is wider than a document column and will look small there. "
               "Consider fewer boxes or two diagrams.", file=sys.stderr)
-    if args.open:
-        webbrowser.open(Path(written[".html"]).as_uri())
+    if args.open and not webbrowser.open(Path(written[".html"]).as_uri()):
+        print("Browser did not open. Open the saved HTML file manually.", file=sys.stderr)
     return 0
 
 

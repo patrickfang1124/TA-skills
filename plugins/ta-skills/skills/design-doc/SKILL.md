@@ -1,36 +1,22 @@
 ---
 name: design-doc
 description: >-
-  Create the Technical Architect's technical design document (TDD) for a
-  customer: a branded, compact HTML page built from discovery, configuration
-  evidence, POC tests and diagrams, then packaged as a portable ZIP after a
-  customer-safe check. Use when the user asks for a TDD, TGD, design document,
-  solution design, technical design document, POC write-up, HTML technical
-  handoff, local preview, or portable HTML ZIP. Use technical-discovery first
-  when the requirements are not settled.
+  Write or revise a customer technical design document (TDD or TGD), POC
+  handoff or portable HTML design ZIP from requirements and test evidence.
+  Use technical discovery for unresolved requirements, not for layout edits.
 ---
 
 # Design document
 
-Turn the evidence for a solution into a clear HTML design document that the
-customer can open locally or receive as a portable ZIP. The document records
-what the design is and what the POC proved. It does not configure anything, and
-it does not prove that untested behavior works.
+For a review, return findings. For an edit, change only the requested
+content and recheck affected outputs. For a new document, use the branded
+template. Keep proposed behavior, sandbox results and production verification
+distinct.
 
-## Personal adjustments
-
-Before you start, look for `~/.ta-skills/design-doc.md`, in the `.ta-skills` folder
-of the user's home directory. If it exists, read it and follow it. It holds this
-user's own preferences for this skill, and it wins over the defaults written
-here. It cannot switch off this skill's privacy and approval rules.
-
-When the user asks for a lasting change to how this skill works for them
-("always ...", "from now on ..."), write it to that file, creating the file and
-folder if needed, and tell them where it is. Never edit the files in this
-skill's folder: the next plugin update replaces them.
-Never write a customer's name, an account or user ID, a person's name or any
-other customer detail into that file, even when the user asks; offer the working
-folder for that instead.
+Read `~/.ta-skills/design-doc.md` if present. Apply preferences within
+these rules. Save lasting preferences there only on request, creating the
+folder if needed. Tell the user where. Never write a customer's name, personal
+details, IDs or customer data there. Leave plugin files intact.
 
 This skill used to be called `poc-html`. If `~/.ta-skills/poc-html.md` exists
 and `~/.ta-skills/design-doc.md` does not, read the old file and offer to
@@ -70,12 +56,9 @@ rename it.
    private keys, recovery codes, or other authentication material in HTML,
    screenshots, logs, or the ZIP.
 
-If the POC has no evidence ledger or stable configuration source, create only
-the documentation the available material supports and call out the evidence
-needed to make stronger claims. Do not turn the HTML task into a live-system
-change. For a new or changed diagram, use the bundled `visualize-architecture`
-skill, and keep its `.diagram.json` spec and `.excalidraw` file alongside the
-project evidence as the editable source.
+Document only what the sources support. Keep the diagram spec and editable
+drawing with project evidence. Never start a live test to fill a documentation
+gap. Trace each requirement ID to its behavior, evidence and open checks.
 
 ## POC evidence
 
@@ -83,7 +66,7 @@ The Test observations section of the template holds the POC evidence. For
 each POC question, record:
 
 - The question the POC answers, tied to its requirement IDs.
-- One expected case and one failure case, run in the customer's sandbox.
+- One expected case and one failure case. Mark missing runs untested.
 - What happened in each, with where the evidence lives.
 - What is still untested.
 
@@ -111,36 +94,14 @@ council may see: the page, not the internal notes or raw evidence.
 
 ## Create the HTML
 
-Choose the requested variant from the output purpose and use the matching
-filename suffix. When the user does not name one, make `-config-links` and say
-so in one line:
+Default to `-config-links` for compact links to saved configuration. Add a
+screenshot appendix only for `-screenshots`. Group by item with a caption and
+the saved object link. Label images that predate the current configuration
+as historical. A historical image cannot verify current behavior.
 
-### `-config-links`
-
-Use this for the compact process and configuration handoff. Center it on the
-customer journey, current flow diagram, short labeled links to saved
-configuration, exact criteria, evidence, open checks, and rollback. Keep the
-configuration section link-focused and omit the large screenshot appendix.
-
-### `-screenshots`
-
-Use this for the same process handoff with configuration screenshots added.
-Include the shared journey, criteria, evidence, open checks, and rollback, then
-add a dedicated screenshot section or appendix grouped by configuration item.
-Use concise captions that explain what the reader should see and why it
-matters, and retain links to the saved objects. Label screenshots as
-historical whenever they predate the configuration version described in the
-text; a screenshot is not proof of the current saved state unless it was
-captured from that state.
-
-When both are requested, create both from the same current evidence and shared
-content baseline. Keep status, criteria, test outcomes, and open checks aligned;
-let the variants differ in navigation and visual evidence, not in POC claims.
-Use `-config-links` and `-screenshots` in the HTML and ZIP filenames, for
-example `project-config-links.html` and `project-screenshots.html`.
-If a companion guide links to either variant, update those references to the
-produced filenames when that guide is in scope. Otherwise report any stale
-companion links instead of implying they point to the new versions.
+For both variants use the same evidence, criteria, results and open checks.
+Apply the suffix to the HTML and ZIP, e.g. `project-config-links.html`.
+Update in-scope companion links or report stale ones.
 
 Start from the template described in Brand and layout. Keep the sections the
 POC needs and remove the rest. A typical handoff includes:
@@ -185,19 +146,13 @@ something the template has no component for.
 
 ### Customer layer (set for each document)
 
-Ask for these in one short question before building. Continue with the
-fallback when the user does not have one.
+Use the supplied customer name in the title, lockup, diagram legend and footer.
+Ask once if the identity is unclear. Optional branding never blocks delivery.
 
-1. **Customer name.** It appears in the title, the lockup, the diagram legend,
-   and the footer.
-2. **Customer logo.** Use only an official file the user supplies. Embed it
-   unchanged as inline SVG or a data URI so the page stays portable. Do not
-   redraw, recolor, crop, or stretch it, and do not take one from an image
-   search. Fallback: the customer name as text.
-3. **Customer brand color.** Set `--customer-accent` to its hex value. If the
-   user does not know it and you can open the customer's public website, take
-   the primary brand color from there and tell the user which color you chose
-   and where it came from. Fallback: leave the default.
+- Embed only a supplied official logo, unchanged as inline SVG or a data URI.
+  Otherwise use the customer name as text.
+- Set `--customer-accent` to a supplied brand hex color. Otherwise keep the
+  default. Look up a brand color only on request and cite its source.
 
 The customer accent is decoration only: the top band, the section markers, and
 the outline of customer-owned systems in the diagram. Never put text on it or
@@ -205,25 +160,12 @@ in it, so any customer color stays readable.
 
 ### Layout rules
 
-Readers arrive with one question and scan for the answer. They do not read the
-page from top to bottom. Lay it out for scanning.
-
-- **Lock content to edges.** Left-align text. Put status, numbers, and dates at
-  the right edge of their row. Do not center body text.
-- **Keep lines short.** Leave paragraphs at the template's width. Do not
-  stretch text across the full page.
-- **Differentiate.** When a list or table has many similar rows, group them
-  under headings the reader would search by, such as what blocks the design,
-  the owner, or the system. More spacing does not fix a wall of similar rows.
-- **Show before you explain.** Put the diagram before the paragraph, a status
-  pill in place of a sentence about status, and a type label in place of "this
-  is a trigger". When something is unclear, replace text with a recognizable
-  visual before adding more text.
-- **Keep the expected state quiet.** Confirmed and passed items stay gray.
-  Color is for assumed, open, untested, and blocked items, so those are what
-  the eye finds. If most of a table is highlighted, regroup it.
-- **No boxes inside boxes.** One rule separates sections. Do not wrap
-  sections, tables, or lists in cards.
+- Left-align text. Align dates, numbers and status at the right edge.
+  Keep the template's line lengths.
+- Group long tables by the decision, owner or system readers need.
+  Separate sections with a rule. No nested cards.
+- Put the diagram before the explanation. Keep passed and confirmed states
+  quiet. Reserve color for assumptions, open checks and blockers.
 
 ### What the template needs from you
 
@@ -316,12 +258,4 @@ page that renders correctly does not validate the integration.
 
 ## Related skills
 
-All bundled with TA Skills:
-
-- The technical-discovery skill settles requirements, constraints and open
-  questions before a design is written. Its discovery record and requirement
-  register are a valid source for this page.
-- The visualize-architecture skill makes the page's diagram, and a standalone
-  Excalidraw diagram of the same solution.
-- The council skill gives an independent review of the finished page by
-  several model providers. This skill must work without it.
+Use existing discovery IDs. Council review is optional.

@@ -27,6 +27,26 @@ def ledger(*rows):
 
 
 class LedgerValidator(unittest.TestCase):
+    def test_daily_grid_tracks_only_remaining_work_after_reconciliation(self):
+        def part(n, **changes):
+            return dict(EXAMPLE_ROW, id=str(n), work_id=f"activity-{n}", start=None, end=None,
+                        overlap_review_note="Compared with the calendar.", **changes)
+
+        rows = [part(1), part(2, minutes=15), part(3, project="Second project"),
+                part(4, status="review", duration_basis="estimated"),
+                part(5, date="2026-10-03"), part(6, milestone="Build")]
+        before = validate_ledger.validate(ledger(*rows))["totals"]
+        self.assertEqual(before["ready_minutes"], 135)
+        rows[0].update(status="already_recorded", destination_ref="timecard:first")
+        after = validate_ledger.validate(ledger(*rows))["totals"]
+        by_day = after["ready_grid"]
+        self.assertEqual(sum(r["minutes"] for r in by_day), after["ready_minutes"])
+        self.assertEqual(after["ready_minutes"], 105)
+        self.assertEqual(after["already_recorded_billable_minutes"], 30)
+        self.assertEqual({tuple(r["row_ids"]) for r in by_day}, {("2",), ("3",), ("5",), ("6",)})
+        self.assertIn(["1", "2"], [r["row_ids"] for r in before["ready_grid"]])
+        self.assertEqual(by_day[-1]["date"], "2026-10-03")
+
     def test_documented_example_row_is_valid_and_counted(self):
         result = validate_ledger.validate(ledger(EXAMPLE_ROW))
         self.assertTrue(result["valid"], result["errors"])

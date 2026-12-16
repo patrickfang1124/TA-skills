@@ -3,9 +3,12 @@
 Run from the repository root: python3 -m unittest discover -s tests -v
 """
 import copy
+import contextlib
+import io
 import json
 import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -25,6 +28,31 @@ def overlaps(a, b):
 
 
 class Diagram(unittest.TestCase):
+    def test_existing_drawing_and_companions_survive_regeneration(self):
+        spec = ROOT / "tests/fixtures/diagram-sequence.json"
+        with tempfile.TemporaryDirectory() as folder:
+            args = [str(spec), "--out", folder, "--fragment"]
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(diagram.main(args), 0)
+                files = list(Path(folder).iterdir())
+                self.assertEqual(len(files), 4)
+                for f in files:
+                    f.write_text("manual edit", encoding="utf-8")
+                self.assertNotEqual(diagram.main(args), 0)
+                self.assertTrue(all(f.read_text() == "manual edit" for f in files))
+                self.assertEqual(diagram.main(args + ["--overwrite"]), 0)
+                self.assertTrue(all(f.read_text() != "manual edit" for f in files))
+
+    def test_conflict_on_last_output_writes_no_other_files(self):
+        spec = ROOT / "tests/fixtures/diagram-sequence.json"
+        with tempfile.TemporaryDirectory() as folder:
+            existing = Path(folder) / (diagram.build(SPECS["sequence"])["name"] + ".fragment.html")
+            existing.write_text("edited", encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                self.assertNotEqual(diagram.main([str(spec), "--out", folder, "--fragment"]), 0)
+            self.assertEqual(list(Path(folder).iterdir()), [existing])
+            self.assertEqual(existing.read_text(), "edited")
+
     def test_no_two_boxes_overlap_in_any_layout(self):
         for name, spec in SPECS.items():
             for mode in ("canvas", "doc", "phone"):
