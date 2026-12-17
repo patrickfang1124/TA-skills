@@ -3,6 +3,19 @@
 The original pilot was built on a personal Mac. The Gateway pilot below
 records the additional Zendesk checks for version 0.8.3.
 
+## 0.8.6 API audit pilot
+
+Use `api-audit` for account usage or a single AI agent conversation.
+It replaces the standalone `aiaa-log-troubleshooter` entry. Update saved
+prompts that call the old name. Conversation preferences still load.
+
+Run the suite from the repository root. In a fresh chat, try the [synthetic
+peak](../plugins/ta-skills/skills/api-audit/references/incidents.md) and
+the [conversation cases](../plugins/ta-skills/skills/api-audit/references/validation-scenarios.md).
+The smaller caller should account for 85 of the extra 86 RPM in the peak example.
+Verify live access separately with the TA's own permissions. The automated
+tests use synthetic inputs and do not test live connectors.
+
 ## 0.8.4 pilot
 
 The [installation guide](../README.md#install-the-plugin) now follows GitHub.
@@ -124,7 +137,7 @@ These could not be proven outside Zendesk.
 | A TA can save a personal preference | In the desktop app, tell a skill "from now on, always ..." and confirm it writes `~/.ta-skills/<skill-name>.md`. The app may ask for approval, because the file is outside the project folder. |
 | A problem report reaches the repository | Run `report-problem` once on a harmless example and approve it. Confirm an issue appears, or that the saved file and the address to paste it into are given when GitHub's command-line tool is missing. |
 | Run tests before publishing | Run the command in [AGENTS.md](../AGENTS.md). If enabling Actions later, the archived [test workflow](../ta-skills-0.8.3/ta-skills/.github/workflows/tests.yml) is a starting point. |
-| The Datadog skill reaches the logs | Connect Datadog in Codex as the Zendesk Datadog MCP client guide describes, with your US or EU application key, then run `aiaa-log-troubleshooter` on one real conversation ID. This skill has never run against Datadog. |
+| The Datadog skill reaches the logs | Connect Datadog in Codex as the Zendesk Datadog MCP client guide describes, with your US or EU application key, then run the conversation mode of `api-audit` on one authorized conversation ID. This skill has never run against Datadog. |
 | Usage counts work in the desktop app | Use two skills in the ChatGPT desktop app, then say "share my TA skills usage" and confirm both are counted. |
 | The model setup works | On a second Zendesk machine, run `$ta-skills:install-multi-model` for both models, confirm Astra and Opus answer in new desktop chats, then confirm rollback restores the old setup. |
 | The diagram editor opens | Run `visualize-architecture` once and confirm the editor page loads in the browser. |

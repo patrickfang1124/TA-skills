@@ -63,7 +63,7 @@ plain words. Codex picks the matching skill for most requests.
 | `stakeholders` | Map decision makers or draft updates for different audiences | Drafts in chat. Map or summary on request. Sends only after approval. | "Draft separate sponsor and account team updates." |
 | `customer-brief` | Catch up on every account or one account | A brief in the chat. It only reads. | "Brief me." |
 | `billable-hours` | Reconcile time by date, customer, project and milestone | A ledger and daily grid. No Certinia writes or Slack sends. | "Prepare last week's hours and flag duplicates." |
-| `aiaa-log-troubleshooter` | Explain a slow reply, failed action, escalation, or missing answer | A diagnosis in the chat. It only reads. | "Conversation `<ID>` took a long time to reply. Why?" |
+| [`api-audit`](plugins/ta-skills/skills/api-audit/SKILL.md) | Review API usage, trace a spike, investigate a 429 or diagnose one AI agent conversation | Read-only findings in chat. | "What drove the biggest RPM spike on `<subdomain>` last week?" |
 | `zendesk-monitor-assume` | Open a customer's Zendesk through Monitor | A browser session. It changes nothing unless you ask. | "Open the customer's sandbox." |
 | `council` | Get independent reviews from three model providers | A review in the chat | "Set up council for this workspace." |
 | `bro` | Restate the last answer in plain words | A shorter answer in the chat | Type `$ta-skills:bro` or select it in the skill picker. |
@@ -74,6 +74,18 @@ plain words. Codex picks the matching skill for most requests.
 
 `bro` and `install-multi-model` are set to run only when you select them by
 name.
+
+## Investigate API usage or an AI agent conversation
+
+Give `api-audit` the account and, for an incident, the time and time zone.
+Use your approved API usage dashboard or supply scoped aggregates. The skill
+can use a configured Datadog or Grafana connection for follow-up questions.
+An hourly app chart can suggest a caller. Measuring the contribution to a
+peak minute requires matching, unsampled request counts.
+
+For a slow reply or failed action, ask "Why did AI agent conversation
+`<ID>` take so long?" This replaces `aiaa-log-troubleshooter`. The same
+skill uses a separate conversation workflow with Datadog or a supplied export.
 
 ## Request a change
 

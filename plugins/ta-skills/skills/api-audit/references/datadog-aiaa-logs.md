@@ -1,26 +1,16 @@
-# AIAA / Ultimate Datadog logs — reference
+# AI Agents Advanced conversation log reference
 
-Distilled from the internal Z2 article **"[Internal] Searching Datadog logs to troubleshoot AI agents
-related issues"** (support.zendesk.com, article **8376862451994**; user-segment restricted / internal).
-Related: article 9748424010266 (*AI Agent Logs: Agentic AI (Gen3)*) and 9744807452826 (*Understanding
-the conversational flow for Advanced AI Agents using Agentic AI Gen 3* — defines Orchestrator / MAP /
-Verbalizer / RAGA / TIA agents).
-
-> Adapted historical reference, 2026-11-02, taken from `zendesk/ai-consultant-harness` as it stood on 2026-11-17. A Datadog connection, sign-in or generic account access does not prove AIAA index access. Discover the actual scoped read tools, verify the site/index, and use supplied exports or manual query handoff if inaccessible. Never expose hidden chain-of-thought; report observable events and a concise evidence-based diagnosis. Recheck current internal documentation for changed services or facets.
-
-Operational search/latency guidance below was updated on 2026-11-17 from live connector behavior. This does not revalidate every historical documentation claim. Examples use placeholders only.
-
-## Pick the right Datadog instance FIRST
-Wrong site = zero results for every query, no matter the syntax. This is the #1 cause of "nothing matches".
-- **US** bot (AI agents dashboard URL contains `us`, e.g. `dashboard.us.ultimate.ai`) →
-  **https://zendesk.datadoghq.com/logs**
-- **EU** bot → **https://app.datadoghq.eu/logs**
+These examples date from November 2026. Verify the approved Datadog region,
+index and available fields against the current connection. Use only a
+read-only search scoped to the requested conversation. If the connection is
+unavailable, use the supplied export or give the TA a bounded manual query.
+Keep the explanation to observed events and outcomes.
 
 ## Always begin the query with the index
 ```
 index:ai-agents-product
 ```
-AIAA logs live only in this index. Omit it and you're searching the wrong dataset.
+Confirm index access before interpreting an empty result.
 
 ## Services (the `service:` facet)
 
@@ -131,12 +121,6 @@ Distinguish these observations:
 A provider HTTP 200 can precede an empty parsed result and an application HTTP 500. Likewise, a health line with `error_type=None` describes that measurement, not the whole conversation. Read adjacent outcome/application events on the same linked execution before concluding success.
 
 Present total observed elapsed time, per-attempt/stage durations and unexplained intervals separately; overlapping stages must not be summed as if sequential. Include region/environment, explicit timestamp offsets/time zone, query windows and the key correlation IDs for reproduction. If an endpoint is unavailable, label the measured span as partial rather than end-to-end. Proposed fixes should target the observed failure; an unexplained delay warrants a specific queue/recovery investigation rather than a guessed retry policy.
-
-## Saved views & dashboards (built by the AIAA team)
-- Saved view: **"US – AI agents conversations (all services)"** (zendesk.datadoghq.com) and an **EU**
-  equivalent — query all services for a conversation id at once.
-- Dashboard: **Chat Middleware Stats** (messages per bot, reply types, failed escalations, error stream).
-- Dashboard: **Race Conditions** (locking-mechanism conflicts — `"processing conflict for conversation …"`).
 
 ## Reading an exported log — what the lines mean
 

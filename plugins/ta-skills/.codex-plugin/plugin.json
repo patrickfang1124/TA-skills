@@ -1,15 +1,15 @@
 {
   "name": "ta-skills",
-  "version": "0.8.5",
-  "description": "Shared skills for Zendesk Technical Architects: technical discovery, architecture diagrams, the HTML design document, stakeholder updates, customer briefs, billable hours, AI agent log diagnosis, customer Zendesk access, council review, and plain restatement.",
+  "version": "0.8.6",
+  "description": "Shared skills for Zendesk Technical Architects: technical discovery, architecture diagrams, the HTML design document, stakeholder updates, customer briefs, billable hours, API audits, AI agent log diagnosis, customer Zendesk access, council review, and plain restatement.",
   "author": {
     "name": "Zendesk Technical Architects"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "TA Skills",
-    "shortDescription": "Discovery, diagrams, design documents, updates, briefs, hours, log diagnosis and reviews for Technical Architects.",
-    "longDescription": "Prepare discovery questions, diagram a solution and turn tested behavior into a technical design document. See what customers are waiting for, draft audience-specific updates and reconcile billable time in a daily review grid. Certinia stays read-only. Diagnose an AI agent conversation, open an authorized customer sandbox or request an independent council review. Select Install multi-model by name for Astra and Opus through Zendesk AI Gateway.",
+    "shortDescription": "Discovery, diagrams, design documents, updates, briefs, hours, API audits, log diagnosis and reviews for Technical Architects.",
+    "longDescription": "Prepare discovery questions, diagram a solution and turn tested behavior into a technical design document. See what customers are waiting for, draft audience-specific updates and reconcile billable time in a daily review grid. Certinia stays read-only. Investigate API spikes, diagnose an AI agent conversation, open an authorized customer sandbox or request an independent council review. Select Install multi-model by name for Astra and Opus through Zendesk AI Gateway.",
     "developerName": "Zendesk Technical Architects",
     "category": "Productivity",
     "capabilities": [
