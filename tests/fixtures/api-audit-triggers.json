@@ -1,0 +1,18 @@
+{
+  "01_endpoint_pressure": {"source":"response","complete":true,"status":429,"account_left":40,"endpoint_left":0},
+  "02_ticket_pressure": {"source":"quota","complete":true,"pair_saves_10m":30,"pair_limit":30,"account_updates_1m":150,"account_limit":300},
+  "03_batchable_users": {"source":"workflow","complete":true,"reads":240,"users":180,"compatible":true,"batch_size":100,"fallback_reads":0},
+  "04_search_ceiling": {"source":"workflow","complete":true,"matches":1001,"distinct":1000,"full_extract":true,"ordinary_search":true},
+  "05_repeated_scan": {"source":"workflow","complete":true,"unchanged_budget":100,"full_runs":3,"records_read":9000,"changed":30,"change_sync":true,"reconciliation":false},
+  "06_update_conflict": {"source":"response","complete":true,"ticket_update":true,"update_conflict_errors":1},
+  "07_duplicate_create": {"source":"workflow","complete":true,"attempts":2,"distinct_tickets":2},
+  "08_search_after_create": {"source":"workflow","complete":true,"returned_id":true,"followup_searches":3,"misses":2,"needs_search":false},
+  "09_audit_tail": {"source":"workflow","complete":true,"list_all_audits":true,"continuous":true,"every_change_required":true},
+  "10_bulk_overhead": {"source":"workflow","complete":true,"single_calls":100,"submissions":1,"polls":99,"retries":1,"expected":100,"successful":100,"same_effects":true},
+  "11_empty_polls": {"source":"workflow","complete":true,"polls":100,"empty":81,"budget_pct":80,"interval_s":60,"freshness_s":300},
+  "12_sidebar_reads": {"source":"workflow","complete":true,"opens":30,"rest_reads":30,"same_fields_in_zaf":true,"persisted_required":false},
+  "13_retry_overlap": {"source":"workflow","complete":true,"framework_retries":1,"app_retries":1,"initial_retry_pending":true},
+  "14_unchanged_write": {"source":"workflow","complete":true,"writes":30,"changed_writes":20,"required_unchanged":9},
+  "15_job_contention": {"source":"paired","complete":true,"overlap_runs":3,"peak_p95_ms":800,"quiet_p95_ms":230,"target_ms":500},
+  "16_early_retry": {"source":"workflow","complete":true,"status":429,"same_operation":true,"retry_after_s":30,"elapsed_ms":10000}
+}

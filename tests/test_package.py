@@ -62,12 +62,31 @@ class Package(unittest.TestCase):
     def test_skills_that_handle_customer_files_keep_them_out_of_the_preferences_folder(self):
         skills = ROOT / "plugins/ta-skills/skills"
         for name in ("technical-discovery", "design-doc", "customer-brief", "billable-hours",
-                     "stakeholders", "visualize-architecture", "aiaa-log-troubleshooter"):
+                     "stakeholders", "visualize-architecture", "api-audit"):
             text = (skills / name / "SKILL.md").read_text(encoding="utf-8")
             self.assertIn("references/customer-data.md", text, name)
             self.assertTrue((skills / name / "references/customer-data.md").is_file(), name)
         rule = (skills / "technical-discovery/references/customer-data.md").read_text(encoding="utf-8")
         self.assertIn("Never write customer details to `~/.ta-skills/`", rule)
+
+    def test_api_audit_replaces_the_standalone_conversation_skill(self):
+        skills = ROOT / "plugins/ta-skills/skills"
+        self.assertFalse((skills / "aiaa-log-troubleshooter").exists())
+        audit = skills / "api-audit"
+        entry = (audit / "SKILL.md").read_text()
+        self.assertIn("references/conversation.md", entry)
+        self.assertIn("references/incidents.md", entry)
+        for path in audit.rglob("*.md"):
+            for target in re.findall(r"\]\(([^)#]+)", path.read_text()):
+                if not target.startswith("https://"):
+                    self.assertTrue((path.parent / target).is_file(), (path, target))
+
+    def test_api_audit_bundles_only_public_documentation_links(self):
+        audit = ROOT / "plugins/ta-skills/skills/api-audit"
+        for path in audit.rglob("*"):
+            if path.suffix in (".md", ".py", ".yaml"):
+                for host in re.findall(r"https?://([^/\s]+)", path.read_text()):
+                    self.assertEqual(host, "developer.zendesk.com", path)
 
     def test_billable_hours_keeps_its_rollout_gate(self):
         # Delete this test on purpose, in the same change that removes the gate after the Certinia check.

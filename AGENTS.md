@@ -127,15 +127,14 @@ https://github.com/anthropics/knowledge-work-plugins (Apache License 2.0),
 rewritten for a Technical Architect's audiences. The list of usual roles is a
 first draft; replace it with the team's own.
 
-## AI agent logs (aiaa-log-troubleshooter)
+## API usage and AI agent logs (api-audit)
 
-Ported from `skills/aiaa-log-troubleshooter` in `zendesk/ai-consultant-harness`
-(MIT), as that repository stood on 2026-11-17. `references/` is copied from it
-with the Clientloop mentions removed; `SKILL.md` is the same guidance reshaped
-into steps, with the Clientloop storage section replaced by plain rules. To
-take a newer version, copy the two reference files again and carry any changed
-guidance into the matching step. The skill needs each TA's own Datadog
-connection through the Zendesk gateway; nothing here stores a key.
+Keep account-wide API aggregates separate from the conversation-level
+diagnosis in `references/conversation.md`. The latter was ported from
+`skills/aiaa-log-troubleshooter` in `zendesk/ai-consultant-harness` (MIT)
+as it stood on 2026-11-17. Review its synthetic validation scenarios when
+changing it. Check the API scripts with `tests/test_api_*.py`. Use only
+synthetic fixtures and keep live dashboard URLs out of this package.
 
 ## Usage counts (share-usage)
 
