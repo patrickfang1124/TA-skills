@@ -25,12 +25,12 @@ CONTROLS = {
     "13_retry_overlap": {"initial_retry_pending": False},
     "14_unchanged_write": {"required_unchanged": 10},
     "15_job_contention": {"peak_p95_ms": 500},
+    "16_early_retry": {"elapsed_ms": 30000},
 }
 
 
 class Review(unittest.TestCase):
     def test_inventory(self):
-        self.assertEqual(len(RULES), 15)
         self.assertEqual(RULES.keys(), TRIGGERS.keys())
         self.assertEqual(RULES.keys(), CONTROLS.keys())
 
@@ -54,7 +54,13 @@ class Review(unittest.TestCase):
             ("11_empty_polls", {"empty": 80}, "no_trigger"),
             ("11_empty_polls", {"polls": 0, "empty": 0}, "insufficient"),
             ("14_unchanged_write", {"required_unchanged": 11}, "insufficient"),
-            ("15_job_contention", {"quiet_p95_ms": 850}, "no_trigger")
+            ("15_job_contention", {"quiet_p95_ms": 850}, "no_trigger"),
+            ("16_early_retry", {"elapsed_ms": 29999}, "review"),
+            ("16_early_retry", {"elapsed_ms": 30001}, "no_trigger"),
+            ("16_early_retry", {"same_operation": False}, "insufficient"),
+            ("16_early_retry", {"status": 503}, "insufficient"),
+            ("16_early_retry", {"elapsed_ms": True}, "insufficient"),
+            ("16_early_retry", {"retry_after_s": 0}, "no_trigger")
         ]
         for name, patch, expected in cases:
             with self.subTest(name=name, patch=patch):

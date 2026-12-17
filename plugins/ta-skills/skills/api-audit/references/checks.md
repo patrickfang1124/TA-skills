@@ -8,7 +8,9 @@ Use a separate run for each scoped observation. The caller must verify account, 
 
 - `review` means the specific signal appeared. Investigate before recommending a change.
 - `no_trigger` means the narrow predicate was false. An observed 429 always gets a separate scope assessment.
-- `insufficient` means the check cannot support a conclusion. A sampled route count alone is insufficient for all 15.
+- `insufficient` means the check cannot support a conclusion. A sampled route count alone cannot establish any of these findings.
+
+For check 16, use a client measurement from receipt of one 429 to dispatch of the next attempt for the same operation. Use the integer `Retry-After` delay in seconds and elapsed time in whole milliseconds. Exclude unrelated workers and coarse or uncertain timestamps. Omit the check when there was no retry. Check 01 covers the original response independently.
 
 | # | Minimum evidence and unit | Trigger in the example | Single change that clears this trigger |
 |---|---|---|---|
@@ -27,6 +29,7 @@ Use a separate run for each scoped observation. The caller must verify account, 
 | 13 | One logical request with retry timing from both layers | App retries while framework retry pending | Framework finished first |
 | 14 | Disjoint changed writes and required unchanged writes | One unchanged write remains unexplained | Required side effect accounts for it |
 | 15 | Matched intervals, overlapping jobs and interactive latency | Recurrent overlap and p95 exceeds target only at peak | Peak meets target |
+| 16 | Matched 429 and retry, with the original delay | Retry after 10,000 ms with a 30 s minimum | Retry at 30,000 ms |
 
 
 ```json
@@ -45,6 +48,7 @@ Use a separate run for each scoped observation. The caller must verify account, 
   "12_sidebar_reads": {"source":"workflow","complete":true,"opens":30,"rest_reads":30,"same_fields_in_zaf":true,"persisted_required":false},
   "13_retry_overlap": {"source":"workflow","complete":true,"framework_retries":1,"app_retries":1,"initial_retry_pending":true},
   "14_unchanged_write": {"source":"workflow","complete":true,"writes":30,"changed_writes":20,"required_unchanged":9},
-  "15_job_contention": {"source":"paired","complete":true,"overlap_runs":3,"peak_p95_ms":800,"quiet_p95_ms":230,"target_ms":500}
+  "15_job_contention": {"source":"paired","complete":true,"overlap_runs":3,"peak_p95_ms":800,"quiet_p95_ms":230,"target_ms":500},
+  "16_early_retry": {"source":"workflow","complete":true,"status":429,"same_operation":true,"retry_after_s":30,"elapsed_ms":10000}
 }
 ```

@@ -60,6 +60,8 @@ RULES = {
         if changed + required <= writes else None),
     "15_job_contention": ("paired", "overlap_runs peak_p95_ms quiet_p95_ms target_ms",
         lambda runs, peak, quiet, target: runs > 1 and quiet <= target < peak if target else None),
+    "16_early_retry": ("workflow", "status same_operation? retry_after_s elapsed_ms",
+        lambda status, same, delay, elapsed: elapsed < delay * 1000 if status == 429 and same else None),
 }
 
 

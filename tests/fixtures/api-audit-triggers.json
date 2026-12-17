@@ -13,5 +13,6 @@
   "12_sidebar_reads": {"source":"workflow","complete":true,"opens":30,"rest_reads":30,"same_fields_in_zaf":true,"persisted_required":false},
   "13_retry_overlap": {"source":"workflow","complete":true,"framework_retries":1,"app_retries":1,"initial_retry_pending":true},
   "14_unchanged_write": {"source":"workflow","complete":true,"writes":30,"changed_writes":20,"required_unchanged":9},
-  "15_job_contention": {"source":"paired","complete":true,"overlap_runs":3,"peak_p95_ms":800,"quiet_p95_ms":230,"target_ms":500}
+  "15_job_contention": {"source":"paired","complete":true,"overlap_runs":3,"peak_p95_ms":800,"quiet_p95_ms":230,"target_ms":500},
+  "16_early_retry": {"source":"workflow","complete":true,"status":429,"same_operation":true,"retry_after_s":30,"elapsed_ms":10000}
 }

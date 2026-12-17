@@ -1,6 +1,6 @@
 {
   "name": "ta-skills",
-  "version": "0.8.6",
+  "version": "0.8.7",
   "description": "Shared skills for Zendesk Technical Architects: technical discovery, architecture diagrams, the HTML design document, stakeholder updates, customer briefs, billable hours, API audits, AI agent log diagnosis, customer Zendesk access, council review, and plain restatement.",
   "author": {
     "name": "Zendesk Technical Architects"

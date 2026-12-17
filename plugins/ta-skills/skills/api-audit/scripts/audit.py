@@ -100,10 +100,19 @@ def report(account, data):
     totals, errors = cur.get("requests"), cur.get("throttled")
     if count(errors) and count(totals) and errors > totals:
         raise ValueError("429 count exceeds requests. Recheck filters.")
+    daily_counts = daily(cur, days)
     observed = [k for k in LIMITS if peak(cur, k)]
     reached = [LIMITS[k] for k in observed if cur[k][0] >= cur[k][1]]
     if count(errors) and errors:
         summary.append(f"The dashboard reported {errors:,} HTTP 429 " + ("response." if errors == 1 else "responses."))
+        throttled = series(cur, "daily_429", days)
+        if (days > 1 and cur.get("sync") == "current" and daily_counts and throttled
+                and sum(throttled) == errors
+                and all(n <= total for n, total in zip(throttled, daily_counts))):
+            affected = sum(n > 0 for n in throttled)
+            summary.append(f"Zendesk returned 429s on {affected} of {days} UTC days.")
+        elif days > 1 and "daily_429" in cur:
+            notes.append("Daily 429 counts could not be verified. No frequency inferred.")
         summary.append("Check the affected minutes and quota counters before changing capacity.")
     elif reached or (count(cur.get("breach_hours")) and cur["breach_hours"]):
         summary.append("Review the hours at or above a limit before changing capacity.")
@@ -136,7 +145,6 @@ def report(account, data):
         summary.append("A metrics refresh was unverified. These figures may be incomplete.")
     if not prior:
         notes.append("No matching previous period. No trend inferred.")
-    daily_counts = daily(cur, days)
     for label, r in (("Current", cur), ("Previous", prior)):
         if not r:
             continue

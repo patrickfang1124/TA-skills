@@ -3,7 +3,9 @@
 The original pilot was built on a personal Mac. The Gateway pilot below
 records the additional Zendesk checks for version 0.8.3.
 
-## 0.8.6 API audit pilot
+## 0.8.7 API audit pilot
+
+Try [check 16](../plugins/ta-skills/skills/api-audit/references/checks.md) with a 30-second delay. A matched retry at 29,999 ms should trigger review. At 30,000 ms it should clear. Missing timing leaves the original 429 intact. For a multi-day review, provide daily request and 429 counts to compare affected days.
 
 Use `api-audit` for account usage or a single AI agent conversation.
 It replaces the standalone `aiaa-log-troubleshooter` entry. Update saved

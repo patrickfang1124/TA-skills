@@ -49,6 +49,21 @@ class Audit(unittest.TestCase):
         self.assertIn("1.0000%",result)
         self.assertNotIn("no reason",result)
 
+    def test_affected_days(self):
+        self.cur.update(throttled=3, daily=[50, 50], daily_429=[1, 2])
+        self.assertIn("429s on 2 of 2 UTC days", self.run_report())
+        self.cur["daily_429"] = [3, 0]
+        self.assertIn("429s on 1 of 2 UTC days", self.run_report())
+
+    def test_unverified_days_preserve_429_count(self):
+        for patch in ({"daily_429": [3, None]}, {"daily_429": [2, 0]}, {"daily": [1, 99]},
+                      {"daily": [49, 50]}, {"daily": None}, {"daily_429": [3]}, {"sync": "failed"}):
+            self.cur.update(throttled=3, daily=[50, 50], daily_429=[3, 0], sync="current")
+            self.cur.update(patch)
+            result = self.run_report()
+            self.assertIn("3 HTTP 429", result)
+            self.assertNotIn("429s on", result)
+
     def test_missing_429(self):
         del self.cur["throttled"]
         result = self.run_report()
