@@ -63,7 +63,7 @@ plain words. Codex picks the matching skill for most requests.
 | `stakeholders` | Map decision makers or draft updates for different audiences | Drafts in chat. Map or summary on request. Sends only after approval. | "Draft separate sponsor and account team updates." |
 | `customer-brief` | Catch up on every account or one account | A brief in the chat. It only reads. | "Brief me." |
 | `billable-hours` | Reconcile time by date, customer, project and milestone | A ledger and daily grid. No Certinia writes or Slack sends. | "Prepare last week's hours and flag duplicates." |
-| [`api-audit`](plugins/ta-skills/skills/api-audit/SKILL.md) | Review API usage, trace a spike, investigate a 429 or diagnose one AI agent conversation | Read-only findings in chat. | "What drove the biggest RPM spike on `<subdomain>` last week?" |
+| [`api-audit`](plugins/ta-skills/skills/api-audit/SKILL.md) | Review API usage, trace a spike, investigate a 429 or diagnose one AI agent conversation | Read-only findings in chat. | "Review API usage for `<subdomain>`. Where could we reduce unnecessary calls?" |
 | `zendesk-monitor-assume` | Open a customer's Zendesk through Monitor | A browser session. It changes nothing unless you ask. | "Open the customer's sandbox." |
 | `council` | Get independent reviews from three model providers | A review in the chat | "Set up council for this workspace." |
 | `bro` | Restate the last answer in plain words | A shorter answer in the chat | Type `$ta-skills:bro` or select it in the skill picker. |

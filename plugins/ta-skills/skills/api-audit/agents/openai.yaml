@@ -1,4 +1,4 @@
 interface:
   display_name: "API Audit and AI Agent Diagnosis"
-  short_description: "Trace API spikes, investigate 429s or diagnose an AI agent reply"
-  default_prompt: "Use $ta-skills:api-audit to find the biggest RPM spike for this account and identify the caller if the evidence supports it."
+  short_description: "Review API usage and diagnose AI agent conversations"
+  default_prompt: "Use $ta-skills:api-audit to review API usage for this account, explain what changed and suggest improvements supported by the data."

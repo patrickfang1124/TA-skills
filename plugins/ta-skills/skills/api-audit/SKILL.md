@@ -31,10 +31,20 @@ between tools or ask the TA to put a key into chat or a preference file.
   API usage dashboard already open, supplied by the user or identified in their
   preferences. Look for API Usage Breakdown. If unavailable, use equivalent
   approved aggregates or ask for the dashboard link. Never guess a host.
-- **Optional follow-up.** Use scoped Grafana dashboards or approved, scrubbed
-  Datadog aggregates when available. A connector requires its own setup and
-  permissions. Check the returned scope and region. Work with the remaining
-  evidence when a source is unavailable.
+- **Grafana.** Use the TA's approved Grafana sign-in through their work
+  identity provider in the browser. Confirm the organization, dashboard and
+  data source allow the scoped read. A successful sign-in alone establishes
+  neither data access nor a connection to a query tool.
+- **Datadog dashboard.** Use the TA's authorized browser session for the
+  correct site and organization. Read permitted aggregates only. Check
+  filters and sampling. This session does not authenticate a connector.
+- **Datadog connector.** When configured, use approved read tools through
+  the assigned gateway. Confirm the client has completed gateway OAuth
+  and has the application key for the target region in its approved credential
+  configuration. Verify access with a scoped read. Tool discovery does not
+  establish permission to query a dataset. Never access or display the key.
+  Use scrubbed results only. If any path is unavailable, state the gap and
+  continue with the permitted evidence.
 
 ## Account review
 
