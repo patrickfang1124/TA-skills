@@ -1,14 +1,24 @@
 # TA Skills
 
-15 Codex skills for Zendesk Technical Architects. **Install once.** Codex
+16 Codex skills for Zendesk Technical Architects. **Install once.** Codex
 checks GitHub on startup and updates the installed plugin when `main` changes.
 This is the pilot channel. [See the current version](plugins/ta-skills/.codex-plugin/plugin.json).
 
+Already have TA Skills? Send `$ta-skills:setup-t3` in Codex to
+[set up T3 Code with Astra 6.3 on Persistent](#set-up-t3-code-from-codex).
+
 ## Install the plugin
 
-For a first install **or to switch from a downloaded 0.8.2 or 0.8.3 folder**,
-run these two commands once in Terminal. You need Git and a Codex CLI with
-`plugin` support. If your workspace manages TA Skills, use that copy instead.
+If your workspace manages TA Skills, use that copy. For a first install,
+you can ask Codex to do it for you.
+
+> Install the ta-skills plugin from the patrickfang1124/TA-skills GitHub
+> marketplace on main. Use the Codex CLI, verify ta-skills@zendesk-ta is
+> enabled and tell me when I can start a new chat.
+
+You can also run the two commands below in Terminal. Use these commands
+to switch from a downloaded 0.8.2 or 0.8.3 folder. Both methods need Git
+and a Codex CLI with `plugin` support.
 
 ```bash
 codex plugin marketplace add patrickfang1124/TA-skills --ref main
@@ -31,6 +41,32 @@ TA_CODEX="/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Co
 ```
 
 </details>
+
+## Set up T3 Code from Codex
+
+On a Mac, start a new **Codex** chat and send this one line.
+
+```text
+$ta-skills:setup-t3
+```
+
+Codex checks your Mac, shows you the plan, installs T3 Code if needed and
+connects it to Zendesk AI Gateway. Approve the changes you want and complete
+your own sign-in if prompted. Codex handles the files and tests. You don't
+need to copy anyone's settings or paste a key into chat.
+
+The [setup skill](plugins/ta-skills/skills/setup-t3/SKILL.md) makes
+**GPT-6.3 Astra** with **Persistent** reasoning the T3 default. It offers
+Patrick's layout and checks your access to Claude and Pi through the Gateway.
+You choose whether to enable **Auto** permissions and
+automatic resume after a rate limit. With no permissions set, the skill
+proposes **Approval Required**. Your regular Codex default stays in place.
+
+Look for a completed **TA Skills setup check** thread. Codex checks the
+reply and reads back the model and reasoning effort that T3 used. For a
+local check without changes or a new thread, send
+`$ta-skills:setup-t3 Check only.` If you can't find the skill,
+[refresh TA Skills](#how-updates-work) and open a new Codex chat.
 
 ## How updates work
 
@@ -72,8 +108,9 @@ plain words. Codex picks the matching skill for most requests.
 | `report-problem` | Report a bug | A sanitized report. It sends only after you approve. | "Report a problem with this skill." |
 | `share-usage` | Count recorded chats per skill | Local summary. Sharing requires a separate request and approval. | "Show my usage over the last 30 days." |
 | `install-multi-model` | Set up or verify Astra 6.3 and Opus 5.5 | Approved local provider and picker settings, plus an adapter if needed | [Run the setup skill](#install-multi-model) |
+| [`setup-t3`](#set-up-t3-code-from-codex) | Set up T3 Code from Codex on a Mac | Approved installation and local settings, plus a test thread | `$ta-skills:setup-t3` |
 
-`bro` and `install-multi-model` are set to run only when you select them by
+`bro`, `install-multi-model` and `setup-t3` run only when you select them by
 name.
 
 ## Create a POC in Google Sheets

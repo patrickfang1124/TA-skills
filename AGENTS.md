@@ -178,6 +178,15 @@ pinned version only after testing the whole setup on a Zendesk machine. The
 skill describes the local server in words; it does not bundle the server's
 code.
 
+## T3 Code setup (setup-t3)
+
+Keep the skill explicit-only. Test with separate `T3CODE_HOME` and
+`CODEX_HOME` directories and an empty project. Use the user's approved
+Gateway route without changing their regular Codex provider. A live test
+must start a new T3 thread without a model override and read back Astra
+and Persistent. Check both release digests and the signed app before
+changing the pinned Mac installer. See `docs/HANDOFF.md` for pilot scope.
+
 ## Problem reports (report-problem)
 
 `plugins/ta-skills/skills/report-problem/scripts/environment.py` prints the

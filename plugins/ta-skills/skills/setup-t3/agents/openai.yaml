@@ -1,0 +1,6 @@
+interface:
+  display_name: "Set up T3 Code"
+  short_description: "Set up T3 Code with Astra 6.3 on Persistent"
+  default_prompt: "Use $ta-skills:setup-t3 to install and configure T3 Code like Patrick, then verify Astra 6.3 on Persistent."
+policy:
+  allow_implicit_invocation: false

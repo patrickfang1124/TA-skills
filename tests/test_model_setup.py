@@ -68,6 +68,14 @@ class ModelSetup(unittest.TestCase):
         with self.assertRaises(SystemExit):
             catalog.patch(new, True, True, "both", True)
 
+    def test_adapter_keeps_native_persistent_only_for_astra(self):
+        for model in self.native.values():
+            model["supported_reasoning_levels"].extend([{"effort": "persistent"}, {"effort": "ultra"}])
+        catalog.patch(self.picker, True, True, "both")
+        entries = json.loads(self.picker.read_text())["models"]
+        self.assertEqual(entries[1]["supported_reasoning_levels"], [{"effort": "medium"}, {"effort": "persistent"}])
+        self.assertEqual(entries[2]["supported_reasoning_levels"], [{"effort": "medium"}])
+
     def test_no_invented_direct_opus_or_hidden_model_override(self):
         before = self.contents()
         with self.assertRaises(SystemExit):

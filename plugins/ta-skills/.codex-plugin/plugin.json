@@ -1,6 +1,6 @@
 {
   "name": "ta-skills",
-  "version": "0.8.8",
+  "version": "0.8.9",
   "description": "Shared skills for Zendesk Technical Architects covering technical discovery, architecture diagrams, POCs in Google Sheets, HTML design documents, stakeholder updates, customer briefs, billable hours, AI agent log diagnosis, customer Zendesk access, council review and plain restatement.",
   "author": {
     "name": "Zendesk Technical Architects"
@@ -9,7 +9,7 @@
   "interface": {
     "displayName": "TA Skills",
     "shortDescription": "Discovery, diagrams, design documents, updates, briefs, hours, log diagnosis and reviews for Technical Architects.",
-    "longDescription": "Prepare discovery questions and diagram a solution. Create a Zendesk POC in Google Sheets or build an HTML design page. See what customers are waiting for, draft audience-specific updates and reconcile billable time in a daily review grid. Certinia stays read-only. Diagnose an AI agent conversation, open an authorized customer sandbox or request an independent council review. Select Install multi-model by name for Astra and Opus through Zendesk AI Gateway.",
+    "longDescription": "Prepare discovery questions and diagram a solution. Create a Zendesk POC in Google Sheets or build an HTML design page. See what customers are waiting for, draft audience-specific updates and reconcile billable time in a daily review grid. Certinia stays read-only. Diagnose an AI agent conversation, open an authorized customer sandbox or request an independent council review. Select Set up T3 Code for Astra 6.3 on Persistent, or Install multi-model for Astra and Opus in Codex.",
     "developerName": "Zendesk Technical Architects",
     "category": "Productivity",
     "capabilities": [

@@ -3,6 +3,32 @@
 The original pilot was built on a personal Mac. The Gateway pilot below
 records the additional Zendesk checks for version 0.8.3.
 
+## 0.8.9 T3 Code pilot, December 22, 2026
+
+Start a new Codex chat and send [`$ta-skills:setup-t3`](../README.md#set-up-t3-code-from-codex).
+The agent handles setup after approval. Keep the existing Codex login and
+defaults. For a local inspection only, append `Check only.`
+
+On an Apple Silicon Mac, the T3 Code 0.1.17 disk image matched the
+release checksum. The app passed signature and Gatekeeper checks.
+Installation into a temporary home and a second run both passed.
+The bundled Codex 0.179.0
+loaded the new skill by name in a clean plugin install. An unrelated
+prompt left it out.
+
+With an existing authorized Gateway route and isolated T3 and Codex
+homes, the setup created a private copy of an older picker that stopped
+at Max. A new T3 thread completed an exact-reply test with no model or
+effort flags. Thread readback showed `gpt-6.3-astra` and `persistent`.
+The separate direct-provider test used a loopback stand-in and simulated
+credentials. It covered a fresh home, an additional Codex instance and
+paths with spaces.
+
+Before wider rollout, check a teammate's first sign-in and renewal, the
+desktop picker, any approved Claude and Pi routes, and rollback on that
+Mac. The Intel installer hasn't been exercised. Keep `stable` unchanged
+during the pilot.
+
 ## 0.8.8 POC in Google Sheets
 
 `poc-doc` defaults to an editable Google Sheet. Use the Spreadsheets

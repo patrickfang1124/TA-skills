@@ -27,6 +27,7 @@ def add(entries, model, adapter):
         entry["supported_reasoning_levels"] = [
             level for level in model["supported_reasoning_levels"]
             if level["effort"] in {"low", "medium", "high", "xhigh", "max"}
+            or (slug == MODEL and level["effort"] == "persistent")
         ]
     entries.append(entry)
 
