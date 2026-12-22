@@ -96,6 +96,22 @@ customer's name and logo.
   design review of the template ran on 2026-11-22; its result is in
   `docs/HANDOFF.md`.
 
+## POC in Google Sheets (poc-doc)
+
+The standard POC uses `poc-doc/scripts/make_sheet.mjs` with the optional
+Spreadsheets runtime. Keep its palette in sync with the HTML template.
+Run a copy of the builder with the bundled Node and `@oai/artifact-tool`
+as described in `references/sheet-format.md`. The plugin does not ship
+dependencies. Keep the Python package checks independent of this runtime.
+To include the workbook export tests, set `TA_SHEETS_RUNTIME` for the
+test command to the absolute folder containing `bin/node` and `node_modules`.
+
+Use the fictional `references/sheet-example.json` for the import check.
+Test a blank result, a failed case and a resolved decision on a local copy.
+Check the entire header row after creating the native tables in Sheets.
+The customer checker reads the workbook package, including rich text and
+link targets. Never commit generated workbooks or customer inputs.
+
 ## Diagrams (visualize-architecture)
 
 `plugins/ta-skills/skills/visualize-architecture/scripts/diagram.py` turns a

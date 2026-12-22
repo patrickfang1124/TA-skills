@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Check a customer-bound file or ZIP for things that must not reach a customer.
+"""Check a customer-bound file, ZIP or .xlsx for content to remove.
 
-    python3 check_customer_safe.py <file or .zip> [--accounts <account list>] [--customer <name>]...
+    python3 check_customer_safe.py <file> [--accounts <account list>] [--customer <name>]...
 
 It scans the page, every text file in a ZIP (HTML, Markdown, SVG, CSS, JSON),
-link targets, and text embedded as data: URIs. It flags internal links and
+the text and link targets of spreadsheets, and
+text embedded as data: URIs. It flags internal links and
 addresses, local file paths, template placeholders, token patterns, links to
 internal notes, and the names of the TA's other customers. Pictures cannot be
 read, so it lists them for the TA to look at.
@@ -19,11 +20,13 @@ import base64
 import html
 import re
 import sys
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 from urllib.parse import unquote
 
-TEXT_TYPES = {".html", ".htm", ".md", ".txt", ".svg", ".css", ".json", ".csv", ".xml", ".excalidraw"}
+TEXT_TYPES = {".html", ".htm", ".md", ".txt", ".svg", ".css", ".json", ".csv", ".xml", ".rels", ".excalidraw"}
+PACKAGES = {".zip", ".xlsx"}
 IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".tif", ".tiff", ".heic", ".pdf"}
 
 RULES = [
@@ -48,6 +51,15 @@ RULES = [
 # Angle-bracket prompts such as "<recipient's role>" left in Markdown or text.
 PROMPT = re.compile(r"<[A-Za-z][^<>\n]*[\s'][^<>\n]*>")
 DATA_URI = re.compile(r"data:([a-z0-9.+/-]*)((?:;[a-z0-9=.-]+)*?)(?:(;base64),([A-Za-z0-9+/=\s]+)|,([A-Za-z0-9+/=%._~!$&'()*:@-]+))", re.I)
+
+
+def spreadsheet_text(xml):
+    """Reassemble rich text within each shared string, inline cell or comment."""
+    root = ET.fromstring(xml)
+    return "\n".join(
+        "".join(node.text or "" for node in item.findall(".//{*}t"))
+        for item in root.iter() if item.tag.rsplit("}", 1)[-1] in ("si", "is", "comment")
+    )
 
 
 def account_rows(path):
@@ -132,21 +144,28 @@ def scan_text(name, text, others, problems, depth=0):
 
 
 def check(path, others):
-    """Return (problems, pictures_to_review). Raises OSError or zipfile.BadZipFile."""
+    """Return problems and pictures to review. Invalid XML raises ET.ParseError."""
     path = Path(path)
     problems, review = [], []
-    if path.suffix.lower() == ".zip":
+    if path.suffix.lower() in PACKAGES:
         with zipfile.ZipFile(path) as archive:
             for member in archive.infolist():
                 if member.is_dir():
                     continue
-                suffix = Path(member.filename).suffix.lower()
+                # Path("_rels/.rels").suffix is empty, so match the ending instead.
+                suffix = ".rels" if member.filename.lower().endswith(".rels") else Path(member.filename).suffix.lower()
                 scan_text("(file name) " + member.filename, member.filename, others, problems, depth=1)
                 if suffix in TEXT_TYPES:
                     text = archive.read(member).decode("utf-8", errors="replace")
                     count = scan_text(member.filename, text, others, problems)
                     if count:
                         review.append("{}: {} embedded picture(s)".format(member.filename, count))
+                    if suffix == ".xml" and member.filename.startswith("xl/"):
+                        visible = spreadsheet_text(text)
+                        found = []
+                        scan_text(member.filename + " (document text)", visible, others, found)
+                        reported = {problem.split(": ", 1)[1] for problem in problems if ": " in problem}
+                        problems.extend(p for p in found if p.split(": ", 1)[1] not in reported)
                 elif suffix in IMAGE_TYPES:
                     review.append(member.filename)
                 else:
@@ -163,7 +182,7 @@ def check(path, others):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("path", help="the HTML page, questionnaire, or ZIP to check")
+    parser.add_argument("path", help="the document, workbook, questionnaire or ZIP to check")
     parser.add_argument("--accounts", help="the TA's active-accounts list (Markdown table)")
     parser.add_argument("--customer", action="append", default=[],
                         help="this document's customer name or alias; repeat for each")
@@ -179,7 +198,7 @@ def main(argv=None):
                   "or leave --accounts out.")
             return 2
         problems, review = check(args.path, others)
-    except (OSError, zipfile.BadZipFile, UnicodeDecodeError) as error:
+    except (OSError, zipfile.BadZipFile, UnicodeDecodeError, ET.ParseError) as error:
         print("Could not read the input: {}".format(error))
         return 2
     for problem in problems:

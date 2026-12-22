@@ -61,7 +61,7 @@ class Package(unittest.TestCase):
 
     def test_skills_that_handle_customer_files_keep_them_out_of_the_preferences_folder(self):
         skills = ROOT / "plugins/ta-skills/skills"
-        for name in ("technical-discovery", "design-doc", "customer-brief", "billable-hours",
+        for name in ("technical-discovery", "design-doc", "poc-doc", "customer-brief", "billable-hours",
                      "stakeholders", "visualize-architecture", "aiaa-log-troubleshooter"):
             text = (skills / name / "SKILL.md").read_text(encoding="utf-8")
             self.assertIn("references/customer-data.md", text, name)
@@ -92,7 +92,7 @@ class Package(unittest.TestCase):
 
     def test_no_personal_machine_paths_ship_in_the_plugin(self):
         for path in (ROOT / "plugins").rglob("*"):
-            if path.is_file() and path.suffix in (".md", ".py", ".json", ".yaml"):
+            if path.is_file() and path.suffix in (".md", ".py", ".mjs", ".json", ".yaml"):
                 text = path.read_text(encoding="utf-8")
                 self.assertIsNone(re.search(r"/Users/[a-z]", text), path)
 

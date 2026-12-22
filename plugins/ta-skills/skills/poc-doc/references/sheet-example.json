@@ -1,0 +1,35 @@
+{
+  "title": "Order status lookup",
+  "overview": [
+    ["Purpose", "A shopper can ask the Zendesk AI agent for a delivery date without contacting support."],
+    ["Decision", "Keep the lookup in the sandbox until the timeout test and customer review are complete."],
+    ["Scope", "The agent reads one order at a time. It cannot change or cancel orders."],
+    ["Assumption", "The order service can check the order number and email together. Production access is unverified."],
+    ["Sources", "Fictional POC for training. The test notes and sandbox configuration in this example are simulated."]
+  ],
+  "journey": [
+    ["1", "Shopper", "Asks when an order will arrive.", "The agent asks for the order number and email."],
+    ["2", "AI agent", "Sends both values to the order service.", "The service returns a match or a rejection."],
+    ["3", "AI agent", "Receives a match.", "The shopper sees the shipment status and delivery date."],
+    ["4", "AI agent", "Receives two rejections.", "Order Support takes over. The agent reveals no order details."]
+  ],
+  "configuration": [
+    ["Order lookup", "API action", "The order service checks the number and email. The request only reads data.", "Sandbox configuration"],
+    ["Order status", "Procedure", "Ask again after one rejection. After two, apply the handoff tag and transfer the conversation.", "Sandbox configuration"],
+    ["order_lookup_failed", "Tag", "Order Support uses this tag to identify failed lookups.", "Sandbox configuration"]
+  ],
+  "tests": [
+    ["R1", "Matching email", "Show the status and delivery date.", "The agent returned both in one reply.", "Sandbox run 1", "Passed"],
+    ["R1", "Wrong email twice", "Hide order details and transfer to Order Support.", "The queue received the conversation without order details.", "Sandbox run 2", "Passed"],
+    ["R2", "Order service timeout", "Tag and transfer the conversation.", "Not run", "No evidence yet", "Not run"]
+  ],
+  "decisions": [
+    ["Timeout handling", "API owner (proposed)", "Open", "Confirm the timeout limit so the architect can run R2."],
+    ["Production rollout", "Support lead (proposed)", "Open", "Review the sandbox results and record the rollout decision."]
+  ],
+  "rollback": [
+    ["1", "Order status procedure", "Disable the procedure and remove its action reference.", "A new conversation skips the lookup."],
+    ["2", "Order lookup action", "Remove the sandbox action after checking for other callers.", "No active procedure calls the order service."],
+    ["3", "Test conversations", "Remove the test tag and clean up the sandbox test tickets.", "The support queue has no POC tickets."]
+  ]
+}

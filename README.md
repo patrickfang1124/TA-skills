@@ -1,6 +1,6 @@
 # TA Skills
 
-14 Codex skills for Zendesk Technical Architects. **Install once.** Codex
+15 Codex skills for Zendesk Technical Architects. **Install once.** Codex
 checks GitHub on startup and updates the installed plugin when `main` changes.
 This is the pilot channel. [See the current version](plugins/ta-skills/.codex-plugin/plugin.json).
 
@@ -59,7 +59,8 @@ plain words. Codex picks the matching skill for most requests.
 | --- | --- | --- | --- |
 | `technical-discovery` | Prepare for a call, run beside a live call, or follow up after it | A discovery record and optional questionnaire. It sends nothing. | "Prep me for my discovery call on this solution." |
 | `visualize-architecture` | Draw a sequence diagram, swimlane, or flowchart | Editable diagram files. Preserves existing files by default. | "Draw the handoffs in this refund process." |
-| `design-doc` | Build the customer's technical design document | An HTML page, a ZIP, and separate internal notes. It sends nothing. | "Create the design document for this proof of concept." |
+| `design-doc` | Create the HTML version of a technical design | An HTML page, a ZIP and separate internal notes. | "Create an HTML design document for this proof of concept." |
+| [`poc-doc`](#create-a-poc-in-google-sheets) | Document a POC in Zendesk format | An editable Google Sheet or an Excel workbook. It shares nothing. | "Create the standard POC in Google Sheets from these notes and test results." |
 | `stakeholders` | Map decision makers or draft updates for different audiences | Drafts in chat. Map or summary on request. Sends only after approval. | "Draft separate sponsor and account team updates." |
 | `customer-brief` | Catch up on every account or one account | A brief in the chat. It only reads. | "Brief me." |
 | `billable-hours` | Reconcile time by date, customer, project and milestone | A ledger and daily grid. No Certinia writes or Slack sends. | "Prepare last week's hours and flag duplicates." |
@@ -74,6 +75,27 @@ plain words. Codex picks the matching skill for most requests.
 
 `bro` and `install-multi-model` are set to run only when you select them by
 name.
+
+## Create a POC in Google Sheets
+
+Open the folder with the discovery notes, configuration and test results.
+Connect Google Drive and make sure the Spreadsheets runtime is available.
+Then try this prompt.
+
+```text
+$ta-skills:poc-doc Create the standard POC in Google Sheets. Show what we tested in the sandbox and what still needs customer approval.
+```
+
+Start on **Overview** for the proposed decision, scope and live counts.
+**Customer journey** and **Configuration** explain how the solution works.
+**Tests** puts expected behavior beside observations and evidence.
+**Decisions** lists owners and next steps. **Rollback** explains what to
+undo and how to check it. Changing a test result or decision status updates
+the counts. A passing test doesn't record customer approval.
+
+The skill checks the workbook before importing it into Drive. Review the
+Sheet before sharing it. Without Drive, you get the Excel workbook. For an
+HTML page, choose `design-doc`.
 
 ## Request a change
 

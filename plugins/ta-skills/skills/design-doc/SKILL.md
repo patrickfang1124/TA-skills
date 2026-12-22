@@ -1,9 +1,10 @@
 ---
 name: design-doc
 description: >-
-  Write or revise a customer technical design document (TDD or TGD), POC
-  handoff or portable HTML design ZIP from requirements and test evidence.
-  Use technical discovery for unresolved requirements, not for layout edits.
+  Write or revise a customer technical design document (TDD or TGD) as an
+  HTML page or ZIP from requirements and test evidence. Use poc-doc for a
+  standard POC document, Google Sheets or Excel.
+  Use technical discovery for unresolved requirements.
 ---
 
 # Design document
@@ -258,4 +259,6 @@ page that renders correctly does not validate the integration.
 
 ## Related skills
 
-Use existing discovery IDs. Council review is optional.
+Use existing discovery IDs. Council review is optional. For a standard POC
+handoff or a customer who can't receive HTML, use poc-doc. It defaults to
+Google Sheets and also supports Excel.

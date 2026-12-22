@@ -3,6 +3,18 @@
 The original pilot was built on a personal Mac. The Gateway pilot below
 records the additional Zendesk checks for version 0.8.3.
 
+## 0.8.8 POC in Google Sheets
+
+`poc-doc` defaults to an editable Google Sheet. Use the Spreadsheets
+runtime for the workbook and the Google Drive plugin for native conversion.
+The [workbook guide](../plugins/ta-skills/skills/poc-doc/references/sheet-format.md)
+includes the fictional example, the output checks and the import procedure.
+
+The sample produced six native tabs. Two cases passed, one had no result
+and two decisions remained open. The totals updated in a local edit test.
+After creating native dropdown tables, check row 5 and the adjacent cells
+for repeated labels. The first import test needed a header correction.
+
 ## 0.8.4 pilot
 
 The [installation guide](../README.md#install-the-plugin) now follows GitHub.
@@ -128,6 +140,7 @@ These could not be proven outside Zendesk.
 | Usage counts work in the desktop app | Use two skills in the ChatGPT desktop app, then say "share my TA skills usage" and confirm both are counted. |
 | The model setup works | On a second Zendesk machine, run `$ta-skills:install-multi-model` for both models, confirm Astra and Opus answer in new desktop chats, then confirm rollback restores the old setup. |
 | The diagram editor opens | Run `visualize-architecture` once and confirm the editor page loads in the browser. |
+| A standard POC opens in Sheets | Run poc-doc from fictional evidence. Confirm all six tabs, dropdowns, Zendesk colors, review counts, private access and no HTML. On a test copy, mark one decision resolved and confirm only the unresolved count drops. |
 | Connectors a TA's Codex has | List the connectors in a TA's chat (Gmail, Slack, Calendar, Zendesk, Drive, Gong), and whether zdtechservices is reachable by connector or only by browser. `customer-brief` and `billable-hours` depend on it. |
 | Skills can read their own shared files | Each skill keeps its own copy of the shared pieces. Check that a skill reads its `references/` files, and whether it can read another skill's folder (`design-doc` and `technical-discovery` already call scripts in neighbouring skills). |
 | `bro` runs only when called | Confirm Codex honours `allow_implicit_invocation: false`: an unclear answer should not start `bro` on its own. |

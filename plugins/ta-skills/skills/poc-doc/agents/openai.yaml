@@ -1,0 +1,4 @@
+interface:
+  display_name: "POC document"
+  short_description: "Create a Zendesk POC in Google Sheets or Excel"
+  default_prompt: "Use $ta-skills:poc-doc to create the standard Zendesk POC in Google Sheets from the evidence in this folder."
